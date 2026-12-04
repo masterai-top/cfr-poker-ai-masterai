@@ -1,6 +1,6 @@
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md)
 
-# MasterAI CFR 德州撲克 AI 原始碼 - HUNL 訓練與博弈研究
+# MasterAI CFR 德州撲克 AI 原始碼|德州AI源码和AI模型| HUNL 訓練與博弈研究
 
 [![C++](https://img.shields.io/badge/C%2B%2B-CFR%20Engine-00599C)](csrc/)
 [![Python](https://img.shields.io/badge/Python-Training%20%26%20Evaluation-3776AB)](main.py)
