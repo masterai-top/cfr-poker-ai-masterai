@@ -134,4 +134,8 @@ deploy.sh               部署辅助脚本
 - Telegram：[@xuzongbin001](https://t.me/xuzongbin001)
 - Email：[masterai918@gmail.com](mailto:masterai918@gmail.com)
 
+ - [多语言技术文档](https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/)
+- [CFR Poker AI Source Code](https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/)
+- [德州撲克 AI 技術文件](https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/)
+
 如果本项目对你的研究有帮助，请在论文或技术报告中按 [CITATION.cff](CITATION.cff) 引用，并记录所使用的提交版本。
