@@ -1,6 +1,7 @@
+# Texas Hold'em Poker AI Source Code – CFR, ReBeL & GTO Research
+
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md)
 
-# MasterAI CFR Poker AI Source Code - HUNL Training and Game Research
 
 [![C++](https://img.shields.io/badge/C%2B%2B-CFR%20Engine-00599C)](csrc/)
 [![Python](https://img.shields.io/badge/Python-Training%20%26%20Evaluation-3776AB)](main.py)
