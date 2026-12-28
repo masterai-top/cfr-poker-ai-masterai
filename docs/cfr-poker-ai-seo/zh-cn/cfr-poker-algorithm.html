@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>德州 CFR 算法：反事实遗憾与平均策略 | MasterAI | MasterAI</title><meta name="description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-algorithm.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-algorithm.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-algorithm.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/cfr-poker-algorithm.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-algorithm.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="德州 CFR 算法：反事实遗憾与平均策略 | MasterAI"><meta property="og:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-algorithm.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="德州 CFR 算法：反事实遗憾与平均策略 | MasterAI"><meta name="twitter:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文档</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文档</a> / 德州 CFR 算法：反事实遗憾与平均策略 | MasterAI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/cfr-poker-algorithm.html">English</a><a href="../zh-cn/cfr-poker-algorithm.html" aria-current="page">简体中文</a><a href="../zh-tw/cfr-poker-algorithm.html">繁體中文</a></nav><h1 id="德州-cfr-算法反事实遗憾与平均策略">德州 CFR
+算法：反事实遗憾与平均策略</h1>
+<p>Counterfactual Regret
+Minimization（CFR，反事实遗憾最小化）是研究不完全信息博弈的经典方法。德州扑克中的私牌不可见，求解时不能把对手的实际私牌当成每个参与者都知道的输入。CFR
+围绕信息集组织决策，而不是直接对某一条已知双方底牌的完整路径做最优化。</p>
+<h2 id="反事实遗憾为什么有用">反事实遗憾为什么有用</h2>
+<p>在一个信息集里，可以比较某个动作的反事实价值与当前策略的价值。差值表示这次迭代对该动作的遗憾贡献。这里的“反事实”涉及对手与机会节点的到达权重，并不是简单统计某次行动赚了多少筹码。</p>
+<p>迭代不断累积相应的遗憾信息并更新策略。在满足相关假设的两人零和有限博弈模型中，CFR
+的平均策略具有重要的均衡收敛性质。有限迭代、动作抽象、截断树与近似叶价值都会影响实际误差。</p>
+<h2 id="源码里先看这些概念">源码里先看这些概念</h2>
+<p><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/subgame_solving.py</a>
+中可找到以下接口或类名：</p>
+<table>
+<thead>
+<tr class="header">
+<th>标识符</th>
+<th>阅读目的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ISubgameSolver</code></td>
+<td>理解求解器抽象接口</td>
+</tr>
+<tr class="even">
+<td><code>SubgameSolvingParams</code></td>
+<td>核对迭代、深度和更新相关配置</td>
+</tr>
+<tr class="odd">
+<td><code>TreeStrategyStats</code></td>
+<td>区分节点值、到达概率和统计</td>
+</tr>
+<tr class="even">
+<td><code>PartialTreeTraverser</code></td>
+<td>理解树遍历与状态计算之间的关系</td>
+</tr>
+</tbody>
+</table>
+<p>代码中的
+<code>get_strategy</code>、<code>get_sampling_strategy</code> 和
+<code>get_belief_propogation_strategy</code>
+是不同接口。名称相近，不表示返回的策略在所有调用场景里都能互换。尤其要注意策略的归一化范围以及被遮蔽的非法动作。</p>
+<h2 id="阅读调试时的三个检查">阅读、调试时的三个检查</h2>
+<p>首先，以一个有限的小博弈测试策略概率是否合规；其次，检查终局价值和玩家视角是否一致；最后，在固定配置下记录多个迭代点的评估结果，而不是只观察某次迭代的输出。</p>
+<p>遗憾是否为正、训练损失是否下降，与完整模型中的可利用度并非同一个指标。比较
+CFR 变体时，应注明采用的更新规则、树规模、迭代预算和评估口径。</p>
+<p>关于 CFR 的原始研究可参阅 Zinkevich 等人的论文 <em>Regret
+Minimization in Games with Incomplete Information</em>（NeurIPS
+2007）。项目中的递归近似问题见 <a
+href="recursive-poker-solving.html">ReBeL 风格求解</a>，评估说明见 <a
+href="poker-ai-benchmarking.html">GTO 与可利用度</a>。</p>
+<h2 id="对照仓库实现时">对照仓库实现时</h2>
+<p>README 指向 csrc 中的 C++ CFR、博弈树和底层计算，也列出 game
+状态逻辑与遗憾值文件。先追踪状态编码、遍历和策略平均，再对照小型测试。仓库现有结果和算法性质不能只凭
+CFR 名称推出；实验需要说明动作抽象、迭代预算与指标定义。</p>
+<nav class="prev" aria-label="Related documents"><a href="hunl-poker-engine.html">← hunl-poker-engine</a><a href="recursive-poker-solving.html">recursive-poker-solving →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

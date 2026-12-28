@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heads-Up No-Limit Poker AI: Modeling the Game Before the Policy | MasterAI</title><meta name="description" content="A focused guide to HUNL state, action abstractions and rule checks in the MasterAI poker AI repository."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-ai.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-ai.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/hunl-poker-ai.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/hunl-poker-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-ai.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="Heads-Up No-Limit Poker AI: Modeling the Game Before the Policy"><meta property="og:description" content="A focused guide to HUNL state, action abstractions and rule checks in the MasterAI poker AI repository."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-ai.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Heads-Up No-Limit Poker AI: Modeling the Game Before the Policy"><meta name="twitter:description" content="A focused guide to HUNL state, action abstractions and rule checks in the MasterAI poker AI repository."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Heads-Up No-Limit Poker AI: Modeling the Game Before the Policy</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/hunl-poker-ai.html" aria-current="page">English</a><a href="../zh-cn/hunl-poker-ai.html">简体中文</a><a href="../zh-tw/hunl-poker-ai.html">繁體中文</a></nav><h1
+id="heads-up-no-limit-poker-ai-modeling-the-game-before-the-policy">Heads-Up
+No-Limit Poker AI: Modeling the Game Before the Policy</h1>
+<p>Heads-up no-limit (HUNL) poker reduces the number of participants to
+two, but it remains a large imperfect-information game. Hidden cards,
+betting history and position all affect what a strategy can infer. A
+policy is only as sound as the state and payoff model used to train or
+evaluate it.</p>
+<h2 id="state-details-worth-checking">State details worth checking</h2>
+<p>The repository points to <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>
+for poker rules and state handling, <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>
+for experiment settings and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a>
+for checks. Verify public cards, player-to-act, committed chips, legal
+actions and terminal utility. Button and blind positions can change
+action order between preflop and later streets.</p>
+<p>Because no-limit betting permits many sizes, a research system may
+use an action abstraction. Record that abstraction and the effective
+stack depth in every benchmark. Do not infer support for multiplayer
+tables or every bet size just from “Texas Hold’em” in a repository
+title.</p>
+<h2 id="a-compact-review-list">A compact review list</h2>
+<p>Check that cards cannot duplicate, folds terminate the hand, ties use
+the intended split, and all-in transitions conserve chips. Then compare
+a small state by hand with the engine output. The current test suite and
+configuration should be checked at the same commit as the benchmark.</p>
+<p>Related: <a href="hunl-poker-engine.html">HUNL engine map</a> · <a
+href="cfr-poker-algorithm.html">CFR strategy</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-ai-benchmarking.html">← Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims</a><a href="poker-ai-reinforcement-learning.html">Poker AI Reinforcement Learning: Counterfactual Values and Policy Training →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

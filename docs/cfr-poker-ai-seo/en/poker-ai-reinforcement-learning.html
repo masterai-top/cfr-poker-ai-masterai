@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poker AI Reinforcement Learning: Counterfactual Values and Policy Training | MasterAI</title><meta name="description" content="Understand how value estimation, supervised strategies and self-play fit into MasterAI’s poker research modules."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reinforcement-learning.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reinforcement-learning.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-reinforcement-learning.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-reinforcement-learning.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reinforcement-learning.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="Poker AI Reinforcement Learning: Counterfactual Values and Policy Training"><meta property="og:description" content="Understand how value estimation, supervised strategies and self-play fit into MasterAI’s poker research modules."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reinforcement-learning.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Poker AI Reinforcement Learning: Counterfactual Values and Policy Training"><meta name="twitter:description" content="Understand how value estimation, supervised strategies and self-play fit into MasterAI’s poker research modules."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Poker AI Reinforcement Learning: Counterfactual Values and Policy Training</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-ai-reinforcement-learning.html" aria-current="page">English</a><a href="../zh-cn/poker-ai-reinforcement-learning.html">简体中文</a><a href="../zh-tw/poker-ai-reinforcement-learning.html">繁體中文</a></nav><h1
+id="poker-ai-reinforcement-learning-counterfactual-values-and-policy-training">Poker
+AI Reinforcement Learning: Counterfactual Values and Policy
+Training</h1>
+<p>Neural networks in a poker project may estimate continuation values,
+approximate a policy or learn from labels produced by a solver. These
+objectives are not interchangeable. A lower training loss says little
+about strategic quality unless the target, normalization, data split and
+downstream evaluation are known.</p>
+<h2 id="map-the-learning-components">Map the learning components</h2>
+<p>The repository describes counterfactual-value computation under <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>,
+agent and learning components under <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a>,
+and supervised policies under <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/supervised_strategy">supervised_strategy/</a>.
+Check the relevant <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>
+files and entry points to identify the actual objective and tensor
+conventions.</p>
+<p>For a value model, verify player perspective, payoff scale, hand
+indexing and public-state input. For a policy model, check action
+ordering, legal-action masks and probability normalization. Similar
+array shapes do not prove semantic compatibility.</p>
+<h2 id="make-the-validation-meaningful">Make the validation
+meaningful</h2>
+<p>Record how self-play data was generated and whether near-duplicate
+states can appear in both training and validation. Keep network fitting
+metrics separate from game-level evaluation. Compare checkpoints using
+the same opponent set and benchmark protocol.</p>
+<p>MasterAI’s <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">REPRODUCIBILITY.md</a>
+asks for model hashes, configuration, training settings and
+machine-readable logs. This makes it possible to tie a reported strategy
+result to the artifact that produced it.</p>
+<p>Related: <a href="poker-ai-self-play.html">Self-play data</a> · <a
+href="recursive-poker-solving.html">Recursive solving</a> · <a
+href="poker-ai-benchmarking.html">Benchmark metrics</a></p>
+<nav class="prev" aria-label="Related documents"><a href="hunl-poker-ai.html">← Heads-Up No-Limit Poker AI: Modeling the Game Before the Policy</a><a href="poker-ai-self-play.html">Poker AI Self-Play: Data Generation, Replay and Model Tracking →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

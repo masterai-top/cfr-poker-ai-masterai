@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>德州 AI 源码怎么选：公开代码、模型与可复现实验 | MasterAI | MasterAI</title><meta name="description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-ai-source-code.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-source-code.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-ai-source-code.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/cfr-poker-ai-source-code.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-source-code.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="德州 AI 源码怎么选：公开代码、模型与可复现实验 | MasterAI"><meta property="og:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-ai-source-code.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="德州 AI 源码怎么选：公开代码、模型与可复现实验 | MasterAI"><meta name="twitter:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文档</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文档</a> / 德州 AI 源码怎么选：公开代码、模型与可复现实验 | MasterAI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/cfr-poker-ai-source-code.html">English</a><a href="../zh-cn/cfr-poker-ai-source-code.html" aria-current="page">简体中文</a><a href="../zh-tw/cfr-poker-ai-source-code.html">繁體中文</a></nav><h1 id="德州-ai-源码怎么选公开代码模型与可复现实验">德州 AI
+源码怎么选：公开代码、模型与可复现实验</h1>
+<p>下载一份 Poker AI Source Code
+后，最容易出现的误解是把“源码可见”和“训练环境完整”当成一回事。研究型仓库通常包括算法实现、实验脚本及部分辅助模块，但模型权重、原生扩展依赖、历史数据和运行环境需要单独核对。判断一份德州
+AI 源码，首先应该看项目能否解释清楚计算的边界。</p>
+<h2 id="masterai-cfr-poker-ai-的阅读入口">MasterAI CFR Poker AI
+的阅读入口</h2>
+<p>代码以 Python 研究模块为主，并有 C++ 计算相关组件。公开项目说明列出了
+HUNL 游戏建模、CFR
+子博弈、递归求解、价值学习、自博弈、监督策略及蒙特卡洛工具。下面几个目录适合用于源码审阅：</p>
+<ul>
+<li><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>：先区分游戏状态与求解过程。</li>
+<li><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>：检查实验参数从何处加载。</li>
+<li><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a>：核对原生代码及其绑定边界。</li>
+<li><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/supervised_strategy">supervised_strategy/</a>：研究策略标签和监督学习组件。</li>
+<li><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>：了解反事实价值学习。</li>
+</ul>
+<p>如果目标是阅读 CFR
+实现，通常没有必要从全部训练服务开始部署；先看相应的算法文件和测试，有助于减少环境问题。</p>
+<h2 id="下载之前需要确认的五个问题">下载之前需要确认的五个问题</h2>
+<table>
+<thead>
+<tr class="header">
+<th>检查项</th>
+<th>需要的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>代码范围</td>
+<td>文件列表、入口及实际调用关系</td>
+</tr>
+<tr class="even">
+<td>运行依赖</td>
+<td>可复查的依赖版本、编译配置</td>
+</tr>
+<tr class="odd">
+<td>模型与数据</td>
+<td>文件是否实际提供、格式及使用许可</td>
+</tr>
+<tr class="even">
+<td>结果验证</td>
+<td>固定配置、版本、测试日志和指标定义</td>
+</tr>
+<tr class="odd">
+<td>使用权限</td>
+<td>当前许可证及第三方依赖条款</td>
+</tr>
+</tbody>
+</table>
+<p>仓库的 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/License.md">License.md</a>
+可供核对。公开页面列有 MIT
+许可证文字及额外的商用授权联系信息；涉及其他交付物、模型权重、定制服务或第三方资产时，应分别确认范围，不要仅根据
+README 标题推定交付内容。</p>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>是否有一键运行程序？</strong>
+公开仓库介绍提到了历史组件及环境配置，并未证明具备完整的一键安装包。应以实际提交版本和构建结果为准。</p>
+<p><strong>能否作为完整德州游戏平台？</strong>
+研究求解代码与大厅、账号、房间、客户端等运营功能是不同层次。本仓库面向离线研究；如需游戏系统，应另外核对功能清单。</p>
+<p><strong>可否直接评价模型好坏？</strong>
+没有相同的游戏模型、对局条件及评估方法，不宜下结论。先进行可重复的离线测试，再讨论指标。</p>
+<p>相关文档：<a href="hunl-poker-engine.html">源码目录与能力范围</a> · <a
+href="poker-ai-reproducibility.html">本地环境检查</a> · <a
+href="poker-ai-benchmarking.html">GTO 评估口径</a></p>
+<h2 id="本仓库的源码与授权核对">本仓库的源码与授权核对</h2>
+<p>项目同时包含 csrc、game、cfv、rela、supervised_strategy、benchmark
+以及 IPC、Protobuf、Redis
+和房间逻辑等目录。源码可见不等于所有运行依赖、模型或服务配置均已打包；请按实际交付清单逐项核实。</p>
+<p>根目录的 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/LICENSE">LICENSE</a>
+与 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/License.md">License.md</a>
+存在许可文本不一致的风险。准备修改、分发或商用前，应由维护者澄清适用许可及第三方依赖条件。README
+中的历史基准结果也须结合 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>
+解释。</p>
+<nav class="prev" aria-label="Related documents"><a href="texas-holdem-ai-source-code.html">← texas-holdem-ai-source-code</a><a href="hunl-poker-engine.html">hunl-poker-engine →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

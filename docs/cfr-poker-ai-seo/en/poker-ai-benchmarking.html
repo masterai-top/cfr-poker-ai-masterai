@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims | MasterAI</title><meta name="description" content="Use the MasterAI benchmark protocol to report poker AI results with comparable rules, opponents, sample sizes, uncertainty and hardware details."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-benchmarking.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-benchmarking.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-benchmarking.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-benchmarking.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-benchmarking.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims"><meta property="og:description" content="Use the MasterAI benchmark protocol to report poker AI results with comparable rules, opponents, sample sizes, uncertainty and hardware details."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-benchmarking.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims"><meta name="twitter:description" content="Use the MasterAI benchmark protocol to report poker AI results with comparable rules, opponents, sample sizes, uncertainty and hardware details."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-ai-benchmarking.html" aria-current="page">English</a><a href="../zh-cn/poker-ai-benchmarking.html">简体中文</a><a href="../zh-tw/poker-ai-benchmarking.html">繁體中文</a></nav><h1
+id="poker-ai-benchmarking-metrics-opponents-and-reproducible-claims">Poker
+AI Benchmarking: Metrics, Opponents and Reproducible Claims</h1>
+<p>A poker AI benchmark needs more than a win-rate number. Results
+depend on the game model, stack depth, action abstraction, opponent
+implementation, seat order, hand sample and aggregation method. Change
+one of these and the comparison may answer a different question.</p>
+<h2 id="what-the-repository-asks-you-to-record">What the repository asks
+you to record</h2>
+<p>MasterAI’s <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>
+specifies commit and environment versions, hardware, configuration,
+random seeds, game settings, opponent version, hand count, uncertainty
+and raw artifact locations. It also recommends value-based metrics such
+as mbb/game or bb/100, decision latency, memory and approximate
+exploitability where available.</p>
+<p>A raw win percentage can mislead when pot sizes vary. Publish the
+exact metric definition and aggregation method. Rotate seats and use
+duplicate deals where appropriate. Keep training, validation and final
+evaluation results separate.</p>
+<h2 id="how-to-present-existing-results">How to present existing
+results</h2>
+<p>The README has previously listed win-rate snapshots against a random
+bot, a rule-based AI and a CFR baseline. The benchmark document says
+these values have not been independently reproduced in that
+documentation update. Describe them as project-reported results until
+the repository includes enough methodology and raw data to rerun the
+experiment.</p>
+<p>A useful report names the commit, model hash, opponent version, game
+configuration, sample count, estimate, uncertainty interval and known
+limitations. Cite the <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">reproducibility
+checklist</a> with the result.</p>
+<p>Related: <a href="cfr-poker-algorithm.html">GTO and exploitability</a>
+· <a href="poker-ai-self-play.html">Self-play records</a> · <a
+href="poker-ai-reproducibility.html">Build notes</a></p>
+<nav class="prev" aria-label="Related documents"><a href="recursive-poker-solving.html">← Recursive Poker Solving: Public State, Beliefs and Local Search</a><a href="hunl-poker-ai.html">Heads-Up No-Limit Poker AI: Modeling the Game Before the Policy →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

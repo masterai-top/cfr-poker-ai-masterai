@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>德州蒙特卡洛模拟：牌组约束、Equity 与误差 | MasterAI | MasterAI</title><meta name="description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-monte-carlo-evaluation.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-monte-carlo-evaluation.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-monte-carlo-evaluation.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-monte-carlo-evaluation.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-monte-carlo-evaluation.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="德州蒙特卡洛模拟：牌组约束、Equity 与误差 | MasterAI"><meta property="og:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-monte-carlo-evaluation.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="德州蒙特卡洛模拟：牌组约束、Equity 与误差 | MasterAI"><meta name="twitter:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文档</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文档</a> / 德州蒙特卡洛模拟：牌组约束、Equity 与误差 | MasterAI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-monte-carlo-evaluation.html">English</a><a href="../zh-cn/poker-monte-carlo-evaluation.html" aria-current="page">简体中文</a><a href="../zh-tw/poker-monte-carlo-evaluation.html">繁體中文</a></nav><h1
+id="德州蒙特卡洛模拟牌组约束equity-与误差">德州蒙特卡洛模拟：牌组约束、Equity
+与误差</h1>
+<p>Monte Carlo
+方法通过随机抽样近似计算概率或期望。当未来公共牌和未公开手牌存在许多合法组合时，可以用本地随机实验研究给定模型条件下的摊牌结果。</p>
+<p>MasterAI CFR Poker AI 的项目说明列出 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/mc/</a>
+和 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/robot/gto_mc">robot/gto_mc/</a>
+等相关组件，以及 C++ 模拟与 Python
+工具。实际的编译及绑定接口请根据当前源码核对。</p>
+<h2 id="模拟首先要解决牌的合法性">模拟首先要解决牌的合法性</h2>
+<p>最基本的约束是同一张牌不能出现在多个位置。已知牌需要从可抽样集合中排除；对未知牌的分布也需要明确。如果牌组约束不对，采样次数越多，计算结果越稳定地趋向错误值。</p>
+<p>两人摊牌的一个常见 equity 统计口径，是胜局计 1、平局计 0.5、败局计
+0，再除以样本数。它描述给定抽样条件下的底池份额期望，不包含后续行动策略、下注路径及均衡求解等因素。</p>
+<p>举一个仅用于说明统计口径的虚构数据：100 次模拟中 40 胜、10 平、50
+负，则这个统计量为 (40 + 10 × 0.5) / 100 =
+45%。它不是本项目实测结果。</p>
+<h2 id="为什么抽样结果会波动">为什么抽样结果会波动</h2>
+<p>有限次独立抽样的随机误差不会因为用了 C++ 就消失。以简单独立 0/1
+样本均值为例，其标准误差量级随样本数平方根的倒数缩小。涉及平局、加权抽样或相关样本时，应选择与数据生成方法一致的误差估计。</p>
+<p>另外，隐藏牌的分布假设如果有偏，增大样本数只能降低随机噪声，不能纠正该假设本身。</p>
+<h2 id="检查-python-与-c-结果的一致性">检查 Python 与 C++
+结果的一致性</h2>
+<p>当研究环境包含原生计算层时，建议用可穷举的小型测试对照两个实现。重点检查牌的编号、随机种子的设置方式、平局定义、返回值范围，以及绑定模块加载的版本。只有统计定义一致时，才适合比较执行耗时。</p>
+<p>公开资料并未给出可以普遍适用的速度、误差或样本吞吐承诺；这些结果需要记录硬件、编译参数和数据规模后再发布。</p>
+<p>相关文档：<a href="hunl-poker-ai.html">HUNL 游戏规则</a> · <a
+href="poker-ai-benchmarking.html">EV 与可利用度</a> · <a
+href="poker-ai-reproducibility.html">原生扩展与构建检查</a></p>
+<h2 id="和仓库的-benchmark-对齐">和仓库的 benchmark 对齐</h2>
+<p>如果把 C++ 与 Python
+组件的运行时间写进报告，应注明机器、编译器、线程数、输入规模和统计口径。项目的
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>
+还要求给出延迟、内存和不确定性等信息；单次运行时间不宜当作稳定吞吐结论。</p>
+<nav class="prev" aria-label="Related documents"><a href="poker-ai-self-play.html">← poker-ai-self-play</a><a href="cfr-poker-ai-architecture.html">cfr-poker-ai-architecture →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

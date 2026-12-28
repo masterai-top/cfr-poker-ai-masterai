@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HUNL 德州撲克引擎：規則、狀態與動作抽象 | MasterAI</title><meta name="description" content="檢視 MasterAI 的單挑無限注德州模型，包含公共狀態、合法動作、終局收益與測試邊界。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/hunl-poker-engine.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-engine.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/hunl-poker-engine.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/hunl-poker-engine.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-engine.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="HUNL 德州撲克引擎：規則、狀態與動作抽象"><meta property="og:description" content="檢視 MasterAI 的單挑無限注德州模型，包含公共狀態、合法動作、終局收益與測試邊界。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/hunl-poker-engine.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="HUNL 德州撲克引擎：規則、狀態與動作抽象"><meta name="twitter:description" content="檢視 MasterAI 的單挑無限注德州模型，包含公共狀態、合法動作、終局收益與測試邊界。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / HUNL 德州撲克引擎：規則、狀態與動作抽象</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/hunl-poker-engine.html">English</a><a href="../zh-cn/hunl-poker-engine.html">简体中文</a><a href="../zh-tw/hunl-poker-engine.html" aria-current="page">繁體中文</a></nav><h1 id="hunl-德州撲克引擎規則狀態與動作抽象">HUNL
+德州撲克引擎：規則、狀態與動作抽象</h1>
+<p>單挑無限注德州撲克是兩人不完全資訊遊戲。公共狀態包括公共牌和行動歷史，每位玩家另有自己的底牌。求解器必須一致表示這些資訊。若樹中包含非法動作，或終局收益使用錯誤的玩家視角，搜尋再深入也無法修正規則錯誤。</p>
+<h2 id="檢查遊戲模型的要點">檢查遊戲模型的要點</h2>
+<p>倉庫把牌局規則與狀態處理放在 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>。應確認輪次、行動玩家、已投入籌碼、可選動作和終局條件如何表示。HUNL
+的按鈕位與盲注會影響行動順序，翻牌前和翻牌後建議分別核對。</p>
+<p>無限注下注會形成龐大的動作空間。研究實作常用有限動作抽象控制搜尋規模，但這會改變所求解的模型。因此比較
+benchmark 時，必須記錄加注抽象與有效籌碼深度。</p>
+<h2 id="可優先檢查的回歸案例">可優先檢查的回歸案例</h2>
+<ul>
+<li>同一張牌不會出現在兩個位置。</li>
+<li>行動順序與目前行動玩家欄位一致。</li>
+<li>弃牌後牌局結束，不再接受下注。</li>
+<li>平手依模型規則分配終局價值。</li>
+<li>全押與短籌碼狀態仍符合籌碼守恆。</li>
+</ul>
+<p>以上是審閱案例，不代表現有測試已涵蓋每一項。請對照 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>
+中實際使用的設定，以及你要研究的 commit。</p>
+<p>專案公開定位為 HUNL
+研究；不能只憑名稱推定支援多人桌或所有下注尺度。</p>
+<p>延伸閱讀：<a href="cfr-poker-algorithm.html">CFR 求解器</a> · <a
+href="cfr-poker-ai-architecture.html">專案架構</a></p>
+<nav class="prev" aria-label="Related documents"><a href="cfr-poker-ai-source-code.html">← CFR 撲克 AI 原始碼：專案導覽與審閱清單</a><a href="cfr-poker-algorithm.html">CFR 撲克演算法：遺憾更新與策略平均 →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

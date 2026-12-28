@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CFR Poker AI Source Code: Repository Map and Review Checklist | MasterAI</title><meta name="description" content="A practical map of MasterAI CFR Poker AI source code, from C++ game-tree computation to Python training, benchmarks and license review."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-source-code.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-source-code.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-ai-source-code.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/cfr-poker-ai-source-code.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-source-code.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="CFR Poker AI Source Code: Repository Map and Review Checklist"><meta property="og:description" content="A practical map of MasterAI CFR Poker AI source code, from C++ game-tree computation to Python training, benchmarks and license review."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-source-code.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="CFR Poker AI Source Code: Repository Map and Review Checklist"><meta name="twitter:description" content="A practical map of MasterAI CFR Poker AI source code, from C++ game-tree computation to Python training, benchmarks and license review."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / CFR Poker AI Source Code: Repository Map and Review Checklist</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/cfr-poker-ai-source-code.html" aria-current="page">English</a><a href="../zh-cn/cfr-poker-ai-source-code.html">简体中文</a><a href="../zh-tw/cfr-poker-ai-source-code.html">繁體中文</a></nav><h1
+id="cfr-poker-ai-source-code-repository-map-and-review-checklist">CFR
+Poker AI Source Code: Repository Map and Review Checklist</h1>
+<p>A repository can contain a solver, learning code, service integration
+and research utilities without packaging them as one ready-to-run
+product. MasterAI’s public tree includes C++ and Python components, HUNL
+game logic, CFR-related computation, counterfactual-value code, training
+modules, benchmarks and integration folders. Review each layer on its
+own terms.</p>
+<h2 id="follow-the-repository-map">Follow the repository map</h2>
+<p>Begin with <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>
+for poker-state logic and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a>
+for native computation. Then inspect <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/robot">robot/</a>
+and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/supervised_strategy">supervised_strategy/</a>.
+Engineering directories such as <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/ipc">ipc/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/proto">proto/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/redis">redis/</a>
+and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/roomlogic">roomlogic/</a>
+should be checked for actual entry points and dependencies.</p>
+<h2 id="three-checks-before-download-or-reuse">Three checks before
+download or reuse</h2>
+<ol type="1">
+<li><strong>Build scope:</strong> identify the intended entry point and
+which optional services it expects.</li>
+<li><strong>Evidence:</strong> separate code that exists from a workflow
+that has been built and tested on your platform.</li>
+<li><strong>Rights:</strong> inspect license files and third-party
+notices before copying or distributing code.</li>
+</ol>
+<p>The repository contains both <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/LICENSE">LICENSE</a>
+and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/License.md">License.md</a>.
+Their texts create a licensing ambiguity in the public tree; ask the
+maintainer which terms apply before redistribution or commercial use. A
+responsible-use policy does not settle that question.</p>
+<p>For reported performance, use the project’s <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">benchmark
+protocol</a>. Treat previously listed win rates as project-reported
+snapshots until the complete method and raw results support an
+independent reproduction.</p>
+<p>Related: <a href="cfr-poker-ai-architecture.html">Architecture</a> · <a
+href="poker-ai-reproducibility.html">Build and reproducibility</a></p>
+<nav class="prev" aria-label="Related documents"><a href="texas-holdem-ai-source-code.html">← Texas Hold’em AI Source Code: A Researcher’s Guide</a><a href="hunl-poker-engine.html">HUNL Poker Engine: Rules, State and Action Abstraction →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>撲克蒙地卡羅評估：勝率份額、抽樣與執行時間 | MasterAI</title><meta name="description" content="檢查蒙地卡羅撲克估計的抽樣前提，清楚交代牌組限制、不確定性和執行條件。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-monte-carlo-evaluation.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-monte-carlo-evaluation.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-monte-carlo-evaluation.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-monte-carlo-evaluation.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-monte-carlo-evaluation.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="撲克蒙地卡羅評估：勝率份額、抽樣與執行時間"><meta property="og:description" content="檢查蒙地卡羅撲克估計的抽樣前提，清楚交代牌組限制、不確定性和執行條件。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-monte-carlo-evaluation.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="撲克蒙地卡羅評估：勝率份額、抽樣與執行時間"><meta name="twitter:description" content="檢查蒙地卡羅撲克估計的抽樣前提，清楚交代牌組限制、不確定性和執行條件。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / 撲克蒙地卡羅評估：勝率份額、抽樣與執行時間</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-monte-carlo-evaluation.html">English</a><a href="../zh-cn/poker-monte-carlo-evaluation.html">简体中文</a><a href="../zh-tw/poker-monte-carlo-evaluation.html" aria-current="page">繁體中文</a></nav><h1
+id="撲克蒙地卡羅評估勝率份額抽樣與執行時間">撲克蒙地卡羅評估：勝率份額、抽樣與執行時間</h1>
+<p>蒙地卡羅抽樣透過反覆產生合法結果，估計機率或期望值。撲克中的「合法」不是小細節：已知底牌與公共牌必須先從牌組排除，未知牌範圍的假設也要說清楚。</p>
+<p>常見 equity 估計將勝局計為 1、平手計為 0.5、敗局計為
+0，再對樣本取平均。這是在指定範圍假設下估計攤牌底池份額，不等同於下注策略、翻牌後行動模型或均衡結果。</p>
+<h2 id="檢查不同實作是否一致">檢查不同實作是否一致</h2>
+<p>MasterAI 在 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a>
+列有 C++ 運算，同時也有 Python 模組和 benchmark 工具。比較原生與 Python
+路徑時，應核對牌
+ID、平手處理、收益尺度、隨機種子和抽樣數。大型計時之前，可先用能完整枚舉的小案例核對正確性。</p>
+<p>有限樣本必然有不確定性；在抽樣假設成立時，增加樣本能降低隨機雜訊，但無法修正錯誤範圍或不同遊戲模型。請說明估計方式及適用條件。</p>
+<h2 id="執行時間需要上下文">執行時間需要上下文</h2>
+<p>吞吐量會受編譯器、硬體、執行緒、輸入大小和建置參數影響。報告應一併記錄這些資訊，必要時提供平均與尾端延遲。專案的
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">基準規範</a>
+可作為欄位清單。</p>
+<p>延伸閱讀：<a href="hunl-poker-engine.html">HUNL 模型</a> · <a
+href="poker-ai-benchmarking.html">基準規範</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-ai-self-play.html">← 撲克 AI 自我對弈：資料生成、回放與模型追蹤</a><a href="cfr-poker-ai-architecture.html">MasterAI CFR 撲克 AI 架構：求解器、學習與服務模組 →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

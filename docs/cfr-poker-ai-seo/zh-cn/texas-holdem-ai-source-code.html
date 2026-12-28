@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>德州扑克 AI：从牌局状态到离线策略研究 | MasterAI | MasterAI</title><meta name="description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/texas-holdem-ai-source-code.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/texas-holdem-ai-source-code.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/texas-holdem-ai-source-code.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/texas-holdem-ai-source-code.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/texas-holdem-ai-source-code.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="德州扑克 AI：从牌局状态到离线策略研究 | MasterAI"><meta property="og:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/texas-holdem-ai-source-code.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="德州扑克 AI：从牌局状态到离线策略研究 | MasterAI"><meta name="twitter:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文档</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文档</a> / 德州扑克 AI：从牌局状态到离线策略研究 | MasterAI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/texas-holdem-ai-source-code.html">English</a><a href="../zh-cn/texas-holdem-ai-source-code.html" aria-current="page">简体中文</a><a href="../zh-tw/texas-holdem-ai-source-code.html">繁體中文</a></nav><h1 id="德州扑克-ai从牌局状态到离线策略研究">德州扑克
+AI：从牌局状态到离线策略研究</h1>
+<p>MasterAI CFR Poker AI 的研究对象是 Heads-Up No-Limit Texas
+Hold'em（HUNL），即双人无限注德州扑克。它与多人牌桌、锦标赛、线上游戏客户端不是同一个问题。两名参与者的私牌互不可见，即使公共牌、底池及已发生的动作完全相同，双方对局面的判断仍可能不同。这也是扑克
+AI 和象棋 AI 在建模上的主要区别。</p>
+<h2 id="为什么先从单挑德州开始">为什么先从单挑德州开始</h2>
+<p>单挑环境中，行动顺序、位置和收益归属相对清晰，适合把规则错误与求解误差分开检查。无限注仍然带来很大的动作空间；如果把每个允许的筹码金额都当作独立分支，树的规模会迅速变大。因此不少研究代码会采用动作抽象，用有限的加注档位描述可选动作，保留弃牌、过牌、跟注以及全押等基本行为。</p>
+<p>动作抽象是计算上的取舍，不是规则本身。比较两个 solver
+时，若加注集合或有效筹码不同，即使都叫 Texas Hold'em
+AI，也不能直接横向比较结果。</p>
+<h2 id="按什么顺序读源码">按什么顺序读源码</h2>
+<p>本项目的公开 README 将研究流程划分为几个层次：</p>
+<table>
+<thead>
+<tr class="header">
+<th>源码入口</th>
+<th>阅读时关注的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game/texas_holdem">game/texas_holdem/</a></td>
+<td>牌、动作合法性、轮次及终局</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/subgame_solving.py</a></td>
+<td>信息集、遗憾更新及策略统计</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/recursive_solving.py</a></td>
+<td>公共状态与子博弈之间的衔接</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a></td>
+<td>价值估计与训练数据</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a></td>
+<td>规则和算法的回归检查</td>
+</tr>
+</tbody>
+</table>
+<p>理解游戏规则之后，再研究 CFR
+或神经网络。牌面编码、合法动作、收益单位中只要有一项不一致，训练误差看起来下降，也可能是在拟合错误的游戏。</p>
+<h2
+id="怎样判断一个研究项目是否值得继续读">怎样判断一个研究项目是否值得继续读</h2>
+<p>第一看规则实现是否可检查，第二看实验是否能复现，第三看评估是否限定在同一模型和条件下。不要把训练配置截图、演示界面或单次样本收益当作算法验证报告。</p>
+<p>本项目适用于本地模拟、教学和算法实验。要研究多人德州，应另行核对多人行动顺序、边池、效用定义及求解模型，不能直接把两人模型当作完整游戏服务端。</p>
+<p>延伸阅读：<a href="hunl-poker-ai.html">HUNL 游戏状态</a> · <a
+href="cfr-poker-algorithm.html">CFR 算法</a> · <a
+href="cfr-poker-ai-architecture.html">模块架构</a></p>
+<p><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai">返回源码仓库</a></p>
+<h2 id="本仓库的模块线索">本仓库的模块线索</h2>
+<p>MasterAI 的 README 将研究范围落在
+HUNL、CFR、自我博弈、反事实价值与离线评估。阅读时可从 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>
+与 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/robot">robot/</a>
+开始；若要理解工程服务边界，再看 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/ipc">ipc/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/proto">proto/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/redis">redis/</a>
+和 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/roomlogic">roomlogic/</a>。</p>
+<p>项目 README
+曾列出对不同对手的胜率快照。该数值是仓库报告，不代表本次独立复现；实验结果应按
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">基准报告规范</a>
+与 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">复现清单</a>
+补足条件。</p>
+<nav class="prev" aria-label="Related documents"><a href="index.html">← 全部文章</a><a href="cfr-poker-ai-source-code.html">cfr-poker-ai-source-code →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

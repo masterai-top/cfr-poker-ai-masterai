@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poker AI Self-Play: Data Generation, Replay and Model Tracking | MasterAI</title><meta name="description" content="A practical guide to keeping self-play poker training data, checkpoints and evaluation runs traceable."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-self-play.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-self-play.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-self-play.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-self-play.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-self-play.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="Poker AI Self-Play: Data Generation, Replay and Model Tracking"><meta property="og:description" content="A practical guide to keeping self-play poker training data, checkpoints and evaluation runs traceable."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-self-play.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Poker AI Self-Play: Data Generation, Replay and Model Tracking"><meta name="twitter:description" content="A practical guide to keeping self-play poker training data, checkpoints and evaluation runs traceable."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Poker AI Self-Play: Data Generation, Replay and Model Tracking</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-ai-self-play.html" aria-current="page">English</a><a href="../zh-cn/poker-ai-self-play.html">简体中文</a><a href="../zh-tw/poker-ai-self-play.html">繁體中文</a></nav><h1
+id="poker-ai-self-play-data-generation-replay-and-model-tracking">Poker
+AI Self-Play: Data Generation, Replay and Model Tracking</h1>
+<p>Self-play lets a poker agent generate experience inside its own
+simulation environment. The hard part is preserving what each sample
+means as it moves through generation, replay and training. If rules or
+model versions change while data is being collected, the resulting
+metrics may no longer describe one consistent experiment.</p>
+<h2 id="follow-the-experiment-artifacts">Follow the experiment
+artifacts</h2>
+<p>MasterAI’s public layout includes <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/robot">robot/</a>
+and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/benchmark">benchmark/</a>.
+Trace which process generates a sample, which model version labels it,
+where it is stored and which training step consumes it.</p>
+<p>For each run, keep the repository commit, game configuration, random
+seeds, model checkpoint hash, sample-generation settings and replay
+policy. If workers load models at different times, log that version per
+batch. Separate fresh, resumed and interrupted runs in the result
+table.</p>
+<h2 id="avoid-misleading-validation">Avoid misleading validation</h2>
+<p>Randomly splitting highly similar states can put near-duplicates in
+both training and validation sets. Consider splitting by generation
+batch or experiment version, and document the choice. Freeze the
+evaluated policy before the final benchmark and keep the opponent
+version fixed.</p>
+<p>The <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">reproducibility
+checklist</a> covers model hashes, training settings, artifacts and
+evaluation metadata. A process that exits without errors is not, by
+itself, evidence that the generated labels are correct.</p>
+<p>Related: <a href="poker-ai-reinforcement-learning.html">Value and
+policy learning</a> · <a href="poker-ai-benchmarking.html">Benchmark
+reporting</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-ai-reinforcement-learning.html">← Poker AI Reinforcement Learning: Counterfactual Values and Policy Training</a><a href="poker-monte-carlo-evaluation.html">Poker Monte Carlo Evaluation: Equity, Sampling and Runtime →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

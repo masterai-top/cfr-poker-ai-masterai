@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>單挑無限注德州 AI：先建模遊戲，再談策略 | MasterAI</title><meta name="description" content="聚焦 MasterAI 撲克 AI 倉庫中的 HUNL 狀態、動作抽象與規則核對。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/hunl-poker-ai.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-ai.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/hunl-poker-ai.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/hunl-poker-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-ai.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="單挑無限注德州 AI：先建模遊戲，再談策略"><meta property="og:description" content="聚焦 MasterAI 撲克 AI 倉庫中的 HUNL 狀態、動作抽象與規則核對。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/hunl-poker-ai.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="單挑無限注德州 AI：先建模遊戲，再談策略"><meta name="twitter:description" content="聚焦 MasterAI 撲克 AI 倉庫中的 HUNL 狀態、動作抽象與規則核對。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / 單挑無限注德州 AI：先建模遊戲，再談策略</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/hunl-poker-ai.html">English</a><a href="../zh-cn/hunl-poker-ai.html">简体中文</a><a href="../zh-tw/hunl-poker-ai.html" aria-current="page">繁體中文</a></nav><h1 id="單挑無限注德州-ai先建模遊戲再談策略">單挑無限注德州
+AI：先建模遊戲，再談策略</h1>
+<p>單挑無限注（HUNL）把玩家數縮減為兩人，但仍是不完全資訊且狀態龐大的遊戲。底牌不可見、投注歷史和位置都會影響策略能推斷什麼。若遊戲狀態或收益模型有誤，策略本身再複雜也無法補救。</p>
+<h2 id="建議核對的狀態細節">建議核對的狀態細節</h2>
+<p>倉庫將牌局規則和狀態放在 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>，實驗設定在
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>，測試線索在
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a>。請核對公共牌、輪到的玩家、已投入籌碼、合法動作與終局收益。按鈕位和盲注會使翻牌前與後續輪次的行動順序不同。</p>
+<p>無限注可以產生許多下注尺度，研究系統可能採用動作抽象。每份基準都應記錄抽象方式和有效籌碼深度。專案名稱帶有
+Texas Hold’em，並不足以推定支援多人桌或任意下注尺度。</p>
+<h2 id="快速檢查清單">快速檢查清單</h2>
+<p>確認牌不重複、弃牌後牌局終止、平手依預期分池，且全押轉移符合籌碼守恆。接著用簡單狀態人工核對引擎輸出。測試和設定必須與基準使用相同
+commit。</p>
+<p>延伸閱讀：<a href="hunl-poker-engine.html">HUNL 引擎導覽</a> · <a
+href="cfr-poker-algorithm.html">CFR 策略</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-ai-benchmarking.html">← 撲克 AI 基準評估：指標、對手與可重現結果</a><a href="poker-ai-reinforcement-learning.html">撲克 AI 強化學習：反事實價值與策略訓練 →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>
