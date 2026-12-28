@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HUNL Poker Engine: Rules, State and Action Abstraction | MasterAI</title><meta name="description" content="Review the heads-up no-limit Texas Hold’em model in MasterAI, including public state, legal actions, terminal utilities and test boundaries."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-engine.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-engine.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/hunl-poker-engine.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/hunl-poker-engine.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-engine.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="HUNL Poker Engine: Rules, State and Action Abstraction"><meta property="og:description" content="Review the heads-up no-limit Texas Hold’em model in MasterAI, including public state, legal actions, terminal utilities and test boundaries."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-engine.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="HUNL Poker Engine: Rules, State and Action Abstraction"><meta name="twitter:description" content="Review the heads-up no-limit Texas Hold’em model in MasterAI, including public state, legal actions, terminal utilities and test boundaries."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / HUNL Poker Engine: Rules, State and Action Abstraction</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/hunl-poker-engine.html" aria-current="page">English</a><a href="../zh-cn/hunl-poker-engine.html">简体中文</a><a href="../zh-tw/hunl-poker-engine.html">繁體中文</a></nav><h1 id="hunl-poker-engine-rules-state-and-action-abstraction">HUNL Poker
+Engine: Rules, State and Action Abstraction</h1>
+<p>Heads-up no-limit Texas Hold’em is a two-player,
+imperfect-information game. The public state includes shared cards and
+the action history; each player also holds private cards. A solver needs
+a consistent representation of both. A convenient tree is not useful if
+it permits illegal actions or settles terminal rewards from the wrong
+player’s perspective.</p>
+<h2 id="what-to-inspect-in-the-game-model">What to inspect in the game
+model</h2>
+<p>The repository maps poker rules and state handling to <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>.
+Check how it represents streets, player to act, commitments, legal
+action sizes and terminal conditions. In HUNL, button and blind
+positions affect action order; preflop and postflop order should be
+verified independently.</p>
+<p>No-limit betting creates a large action space. Research
+implementations often use a finite action abstraction to keep search
+manageable. That choice changes the game being solved, so benchmark
+comparisons need to record the abstraction and effective stack
+depth.</p>
+<h2 id="useful-regression-cases">Useful regression cases</h2>
+<ul>
+<li>No card is assigned to two locations.</li>
+<li>The action sequence and player-to-act field agree.</li>
+<li>A fold ends the hand without further betting.</li>
+<li>Ties split the terminal value as the model specifies.</li>
+<li>All-in and short-stack states preserve chip conservation.</li>
+</ul>
+<p>These are review cases, not a claim that every case is covered by the
+current tests. Check <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a>,
+the active configuration in <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>,
+and the exact commit you intend to study.</p>
+<p>The repository’s stated focus is HUNL research. Do not infer
+multiplayer support or every possible betting size from the project name
+alone.</p>
+<p>Related: <a href="cfr-poker-algorithm.html">CFR solver</a> · <a
+href="cfr-poker-ai-architecture.html">Repository architecture</a></p>
+<nav class="prev" aria-label="Related documents"><a href="cfr-poker-ai-source-code.html">← CFR Poker AI Source Code: Repository Map and Review Checklist</a><a href="cfr-poker-algorithm.html">CFR Poker Algorithm: Regret Updates and Strategy Averaging →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

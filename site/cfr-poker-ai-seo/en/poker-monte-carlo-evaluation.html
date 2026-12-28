@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poker Monte Carlo Evaluation: Equity, Sampling and Runtime | MasterAI</title><meta name="description" content="Review sampling assumptions and report Monte Carlo poker estimates with clear card constraints, uncertainty and runtime conditions."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-monte-carlo-evaluation.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-monte-carlo-evaluation.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-monte-carlo-evaluation.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-monte-carlo-evaluation.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-monte-carlo-evaluation.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="Poker Monte Carlo Evaluation: Equity, Sampling and Runtime"><meta property="og:description" content="Review sampling assumptions and report Monte Carlo poker estimates with clear card constraints, uncertainty and runtime conditions."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-monte-carlo-evaluation.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Poker Monte Carlo Evaluation: Equity, Sampling and Runtime"><meta name="twitter:description" content="Review sampling assumptions and report Monte Carlo poker estimates with clear card constraints, uncertainty and runtime conditions."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Poker Monte Carlo Evaluation: Equity, Sampling and Runtime</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-monte-carlo-evaluation.html" aria-current="page">English</a><a href="../zh-cn/poker-monte-carlo-evaluation.html">简体中文</a><a href="../zh-tw/poker-monte-carlo-evaluation.html">繁體中文</a></nav><h1 id="poker-monte-carlo-evaluation-equity-sampling-and-runtime">Poker
+Monte Carlo Evaluation: Equity, Sampling and Runtime</h1>
+<p>Monte Carlo sampling estimates probabilities or expected values by
+repeatedly drawing legal outcomes. In poker, “legal” is a substantive
+constraint: known private and public cards must be removed from the
+deck, and the range model for unknown cards must be stated.</p>
+<p>An equity estimate often counts a win as 1, a tie as 0.5 and a loss
+as 0, then averages the score over sampled deals. That is a
+showdown-share estimate under the chosen range assumptions. It is not,
+by itself, a betting strategy, a postflop action model or an equilibrium
+result.</p>
+<h2 id="check-implementation-consistency">Check implementation
+consistency</h2>
+<p>MasterAI lists C++ computation in <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a>,
+alongside Python modules and benchmark tooling. When comparing native
+and Python paths, verify card IDs, tie handling, payoff scale, seed
+behavior and the exact number of samples. A small enumerable case is
+useful for checking correctness before timing a larger run.</p>
+<p>Finite sampling creates uncertainty. More samples reduce random noise
+under the sampling assumptions, but do not fix a biased range or a
+mismatch in the game model. Report an uncertainty estimate and the
+conditions under which it was computed.</p>
+<h2 id="runtime-claims-need-context">Runtime claims need context</h2>
+<p>Benchmark throughput depends on compiler, hardware, thread count,
+input size and build flags. Record these with the result, along with
+mean and tail latency where relevant. The project’s <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">benchmark
+protocol</a> provides a reporting checklist.</p>
+<p>Related: <a href="hunl-poker-engine.html">HUNL model</a> · <a
+href="poker-ai-benchmarking.html">Benchmark protocol</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-ai-self-play.html">← Poker AI Self-Play: Data Generation, Replay and Model Tracking</a><a href="cfr-poker-ai-architecture.html">MasterAI CFR Poker AI Architecture: Solver, Learning and Services →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

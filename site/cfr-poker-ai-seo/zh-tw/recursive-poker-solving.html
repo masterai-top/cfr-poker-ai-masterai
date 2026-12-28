@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>遞迴撲克求解：公共狀態、信念與局部搜尋 | MasterAI</title><meta name="description" content="說明 MasterAI 所列的公共狀態建模與持續重解研究方向，並界定專案描述與論文重現聲明的差別。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/recursive-poker-solving.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/recursive-poker-solving.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/recursive-poker-solving.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/recursive-poker-solving.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/recursive-poker-solving.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="遞迴撲克求解：公共狀態、信念與局部搜尋"><meta property="og:description" content="說明 MasterAI 所列的公共狀態建模與持續重解研究方向，並界定專案描述與論文重現聲明的差別。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/recursive-poker-solving.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="遞迴撲克求解：公共狀態、信念與局部搜尋"><meta name="twitter:description" content="說明 MasterAI 所列的公共狀態建模與持續重解研究方向，並界定專案描述與論文重現聲明的差別。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / 遞迴撲克求解：公共狀態、信念與局部搜尋</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/recursive-poker-solving.html">English</a><a href="../zh-cn/recursive-poker-solving.html">简体中文</a><a href="../zh-tw/recursive-poker-solving.html" aria-current="page">繁體中文</a></nav><h1
+id="遞迴撲克求解公共狀態信念與局部搜尋">遞迴撲克求解：公共狀態、信念與局部搜尋</h1>
+<p>公共牌局狀態不會揭露雙方底牌，也不會抹去先前行動留下的範圍資訊。遞迴求解會在局部子博弈中進行搜尋，同時把對私有資訊的信念延續到後續計算。</p>
+<p>MasterAI README
+將公共狀態建模、局部搜尋和持續重解列為研究方向，並列出反事實價值與策略學習模組。這說明專案範圍，不能單憑這段描述就宣稱已逐項重現某篇論文的全部方法。</p>
+<h2 id="沿資料流程閱讀">沿資料流程閱讀</h2>
+<p>先看 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>
+的狀態和動作表示，再追蹤 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/robot">robot/</a>
+與 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>。需要確認底牌信念如何表示、子博弈根節點如何建立，以及葉節點價值網路接收哪些資訊。</p>
+<p>當搜尋被截斷時，邊界節點由模型估值取代精確的後續收益。這些估值本身有誤差與前提。評估時請一併記錄搜尋深度、模型檢查點和遊戲抽象。</p>
+<h2 id="研究範圍">研究範圍</h2>
+<p>本文討論離線策略研究，不代表已與第三方撲克平台整合。理論背景可參考
+Brown 等人的論文〈Combining Deep Reinforcement Learning and Search for
+Imperfect-Information Games〉（NeurIPS 2020）。實驗欄位請參閱 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">REPRODUCIBILITY.md</a>。</p>
+<p>延伸閱讀：<a href="cfr-poker-algorithm.html">CFR</a> · <a
+href="poker-ai-reinforcement-learning.html">反事實價值學習</a></p>
+<nav class="prev" aria-label="Related documents"><a href="cfr-poker-algorithm.html">← CFR 撲克演算法：遺憾更新與策略平均</a><a href="poker-ai-benchmarking.html">撲克 AI 基準評估：指標、對手與可重現結果 →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

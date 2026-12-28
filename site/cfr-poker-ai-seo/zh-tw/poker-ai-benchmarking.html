@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>撲克 AI 基準評估：指標、對手與可重現結果 | MasterAI</title><meta name="description" content="依照 MasterAI 基準規範報告撲克 AI 結果，交代規則、對手、樣本量、不確定性及硬體條件。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-benchmarking.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-benchmarking.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-benchmarking.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-benchmarking.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-benchmarking.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="撲克 AI 基準評估：指標、對手與可重現結果"><meta property="og:description" content="依照 MasterAI 基準規範報告撲克 AI 結果，交代規則、對手、樣本量、不確定性及硬體條件。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-benchmarking.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="撲克 AI 基準評估：指標、對手與可重現結果"><meta name="twitter:description" content="依照 MasterAI 基準規範報告撲克 AI 結果，交代規則、對手、樣本量、不確定性及硬體條件。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / 撲克 AI 基準評估：指標、對手與可重現結果</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-ai-benchmarking.html">English</a><a href="../zh-cn/poker-ai-benchmarking.html">简体中文</a><a href="../zh-tw/poker-ai-benchmarking.html" aria-current="page">繁體中文</a></nav><h1 id="撲克-ai-基準評估指標對手與可重現結果">撲克 AI
+基準評估：指標、對手與可重現結果</h1>
+<p>撲克 AI benchmark
+不能只列勝率。遊戲模型、籌碼深度、動作抽象、對手實作、座位順序、手數與統計方式都會影響結果。只要其中一項不同，比較回答的可能就是另一個問題。</p>
+<h2 id="專案要求記錄的欄位">專案要求記錄的欄位</h2>
+<p>MasterAI 的 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>
+要求記錄
+commit、環境版本、硬體、設定、隨機種子、遊戲條件、對手版本、手數、不確定性及原始產物位置。文件也建議在可行時提供
+mbb/game 或 bb/100 等價值指標、決策延遲、記憶體與近似
+exploitability。</p>
+<p>底池大小不同時，單純勝率容易造成誤讀。發布時應說明指標定義和彙總方法；適當時交換座位並使用重複牌局。訓練、驗證與最終評估結果應分開呈現。</p>
+<h2 id="如何描述現有結果">如何描述現有結果</h2>
+<p>README 曾列出對隨機 Bot、規則型 AI 和 CFR
+基線的勝率快照。基準文件指出，該次文件更新並未獨立重現這些數值。在方法與原始資料可供重跑前，建議標示為「專案報告結果」。</p>
+<p>完整報告應列出
+commit、模型雜湊、對手版本、遊戲設定、樣本數、估計值、不確定性區間和限制，並附上
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">重現清單</a>。</p>
+<p>延伸閱讀：<a href="cfr-poker-algorithm.html">GTO 與 exploitability</a>
+· <a href="poker-ai-self-play.html">自我對弈記錄</a> · <a
+href="poker-ai-reproducibility.html">建置說明</a></p>
+<nav class="prev" aria-label="Related documents"><a href="recursive-poker-solving.html">← 遞迴撲克求解：公共狀態、信念與局部搜尋</a><a href="hunl-poker-ai.html">單挑無限注德州 AI：先建模遊戲，再談策略 →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

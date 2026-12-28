@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MasterAI CFR Poker AI Architecture: Solver, Learning and Services | MasterAI</title><meta name="description" content="A code-oriented map of the repository’s game, CFR, learning, IPC, Protobuf, Redis and room-logic components."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-architecture.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-architecture.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-ai-architecture.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/cfr-poker-ai-architecture.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-architecture.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="MasterAI CFR Poker AI Architecture: Solver, Learning and Services"><meta property="og:description" content="A code-oriented map of the repository’s game, CFR, learning, IPC, Protobuf, Redis and room-logic components."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-architecture.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="MasterAI CFR Poker AI Architecture: Solver, Learning and Services"><meta name="twitter:description" content="A code-oriented map of the repository’s game, CFR, learning, IPC, Protobuf, Redis and room-logic components."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / MasterAI CFR Poker AI Architecture: Solver, Learning and Services</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/cfr-poker-ai-architecture.html" aria-current="page">English</a><a href="../zh-cn/cfr-poker-ai-architecture.html">简体中文</a><a href="../zh-tw/cfr-poker-ai-architecture.html">繁體中文</a></nav><h1
+id="masterai-cfr-poker-ai-architecture-solver-learning-and-services">MasterAI
+CFR Poker AI Architecture: Solver, Learning and Services</h1>
+<p>The repository spans both research code and engineering integration.
+Understanding where those responsibilities meet helps a reader
+distinguish an algorithm module from a complete application path.</p>
+<h2 id="research-components">Research components</h2>
+<p>The README points to <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>
+for poker rules and state, <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a>
+for C++ CFR and tree computation, <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>
+for counterfactual values, <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a>
+for learning-agent components and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/supervised_strategy">supervised_strategy/</a>
+for supervised policies. <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/robot">robot/</a>
+and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/benchmark">benchmark/</a>
+add strategy and evaluation context.</p>
+<h2 id="engineering-boundaries">Engineering boundaries</h2>
+<p>The tree also includes <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/ipc">ipc/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/proto">proto/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/redis">redis/</a>
+and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/roomlogic">roomlogic/</a>.
+These names indicate communication, protocol, storage and room-logic
+areas; the actual runtime relationship must be traced through entry
+points and configuration. A folder’s presence does not show that all
+services start as one tested deployment.</p>
+<p>When changing shared state encodings, test both the C++ and Python
+sides. For service changes, check protocol compatibility, configuration
+and failure behavior separately from solver quality. Keep secrets and
+real user data out of research environments.</p>
+<p>Related: <a href="cfr-poker-ai-source-code.html">Source map</a> · <a
+href="poker-ai-reproducibility.html">Build and reproducibility</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-monte-carlo-evaluation.html">← Poker Monte Carlo Evaluation: Equity, Sampling and Runtime</a><a href="poker-ai-reproducibility.html">Poker AI Reproducibility: Build, Train and Evaluation Checklist →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

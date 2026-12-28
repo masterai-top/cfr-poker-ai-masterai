@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>撲克 AI 自我對弈：資料生成、回放與模型追蹤 | MasterAI</title><meta name="description" content="建立可追溯的撲克自我對弈資料、模型檢查點與離線評估流程。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-self-play.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-self-play.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-self-play.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-self-play.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-self-play.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="撲克 AI 自我對弈：資料生成、回放與模型追蹤"><meta property="og:description" content="建立可追溯的撲克自我對弈資料、模型檢查點與離線評估流程。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-self-play.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="撲克 AI 自我對弈：資料生成、回放與模型追蹤"><meta name="twitter:description" content="建立可追溯的撲克自我對弈資料、模型檢查點與離線評估流程。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / 撲克 AI 自我對弈：資料生成、回放與模型追蹤</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-ai-self-play.html">English</a><a href="../zh-cn/poker-ai-self-play.html">简体中文</a><a href="../zh-tw/poker-ai-self-play.html" aria-current="page">繁體中文</a></nav><h1 id="撲克-ai-自我對弈資料生成回放與模型追蹤">撲克 AI
+自我對弈：資料生成、回放與模型追蹤</h1>
+<p>自我對弈讓策略在自己的模擬環境中產生經驗。較難的部分，是樣本從生成、回放到訓練的過程中，語義始終一致。如果收集期間規則或模型版本改變，最後的指標可能不再描述同一個實驗。</p>
+<h2 id="追蹤實驗產物">追蹤實驗產物</h2>
+<p>MasterAI 公開目錄包含 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/robot">robot/</a>
+和 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/benchmark">benchmark/</a>。請沿流程確認哪個程序產生樣本、由哪版模型標記、資料存放位置，以及後續訓練如何讀取。</p>
+<p>每次執行都應保存
+commit、遊戲設定、隨機種子、模型檢查點雜湊、樣本產生參數和回放規則。如果不同工作程序載入時間不同，請按批次記錄模型版本。全新、中斷後續跑與恢復執行也應分開列出。</p>
+<h2 id="避免驗證集造成錯覺">避免驗證集造成錯覺</h2>
+<p>若把高度相似的狀態隨機拆分，訓練和驗證資料可能同時包含近似樣本。可考慮按生成批次或實驗版本切分，並說明原因。正式
+benchmark 前應凍結待評估策略並固定對手版本。</p>
+<p><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">重現清單</a>涵蓋模型雜湊、訓練參數、產物及評估欄位。程序正常結束，並不足以證明標籤正確。</p>
+<p>延伸閱讀：<a
+href="poker-ai-reinforcement-learning.html">價值與策略學習</a> · <a
+href="poker-ai-benchmarking.html">基準報告</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-ai-reinforcement-learning.html">← 撲克 AI 強化學習：反事實價值與策略訓練</a><a href="poker-monte-carlo-evaluation.html">撲克蒙地卡羅評估：勝率份額、抽樣與執行時間 →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

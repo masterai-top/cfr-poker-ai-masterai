@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>德州强化学习研究：反事实价值网络与监督策略模型 | MasterAI | MasterAI</title><meta name="description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-reinforcement-learning.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reinforcement-learning.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-reinforcement-learning.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-reinforcement-learning.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reinforcement-learning.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="德州强化学习研究：反事实价值网络与监督策略模型 | MasterAI"><meta property="og:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-reinforcement-learning.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="德州强化学习研究：反事实价值网络与监督策略模型 | MasterAI"><meta name="twitter:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文档</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文档</a> / 德州强化学习研究：反事实价值网络与监督策略模型 | MasterAI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-ai-reinforcement-learning.html">English</a><a href="../zh-cn/poker-ai-reinforcement-learning.html" aria-current="page">简体中文</a><a href="../zh-tw/poker-ai-reinforcement-learning.html">繁體中文</a></nav><h1
+id="德州强化学习研究反事实价值网络与监督策略模型">德州强化学习研究：反事实价值网络与监督策略模型</h1>
+<p>Poker AI
+中的神经网络可以承担不同任务。有的网络预测某个局面的价值，有的网络输出动作概率，有的用于拟合求解器产生的策略标签。不能因为都使用
+PyTorch，就把它们视为同一种模型。</p>
+<p>MasterAI CFR Poker AI
+的公开模块包括反事实价值学习和监督策略学习，适合从输入语义、训练目标、验证指标三个方面检查。</p>
+<h2 id="价值网络和策略网络不是一回事">价值网络和策略网络不是一回事</h2>
+<p>价值估计需要明确输出属于哪一位玩家、对应哪些手牌，以及价值是按什么单位表示的。如果输入包含公共状态及信念，网络学习的是该条件下的估计值，其输出未必能直接解释为一副手牌的胜率。</p>
+<p>策略模型通常描述合法动作上的概率分布。若目标来自既有求解器，学习过程可以看作对教师策略的近似；拟合得好只能说明在相应数据分布和损失定义下误差较小，并不等同于已获得更强的均衡策略。</p>
+<table>
+<thead>
+<tr class="header">
+<th>模型</th>
+<th>首先核对的量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>反事实价值模型</td>
+<td>价值单位、玩家顺序、手牌索引</td>
+</tr>
+<tr class="even">
+<td>策略模型</td>
+<td>动作编码、合法动作遮罩、概率归一化</td>
+</tr>
+<tr class="odd">
+<td>样本生成器</td>
+<td>标签来源、配置、模型版本</td>
+</tr>
+<tr class="even">
+<td>验证数据</td>
+<td>是否和训练样本有重复或泄漏</td>
+</tr>
+</tbody>
+</table>
+<h2 id="阅读入口">阅读入口</h2>
+<p><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>
+是反事实价值学习相关目录；<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/supervised_strategy">supervised_strategy/</a>
+用于研究策略数据和监督模型；<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a>
+涉及回放和数据循环。配置由 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>
+中相关文件提供，具体运行参数应以当前提交为准。</p>
+<h2 id="验证误差怎么才有解释力">验证误差怎么才有解释力</h2>
+<p>先检查训练集与验证集来源，再理解损失函数。即便两个实验都报告较小的
+loss，如果价值归一化尺度不同，绝对数值也可能没有可比性。只挑某个随机种子下最低的验证损失，也无法交代波动情况。</p>
+<p>建议将训练记录与离线求解评估分别保存；前者回答网络是否拟合目标，后者回答该网络参与博弈研究后产生怎样的实验结果。</p>
+<p>关于训练数据如何形成，可继续阅读<a
+href="poker-ai-self-play.html">自博弈与经验回放</a>；关于叶价值的上下文，参阅<a
+href="recursive-poker-solving.html">ReBeL 风格递归求解</a>。</p>
+<h2 id="训练组件在仓库中的位置">训练组件在仓库中的位置</h2>
+<p>项目说明把反事实价值放在 cfv，强化学习组件放在 rela，监督策略模块放在
+supervised_strategy。具体实验还要回查 conf、main.py、run.py
+与训练脚本。评估指标应和 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">可复现性清单</a>
+配套保存。</p>
+<nav class="prev" aria-label="Related documents"><a href="hunl-poker-ai.html">← hunl-poker-ai</a><a href="poker-ai-self-play.html">poker-ai-self-play →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

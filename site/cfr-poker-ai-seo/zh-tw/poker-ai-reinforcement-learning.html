@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>撲克 AI 強化學習：反事實價值與策略訓練 | MasterAI</title><meta name="description" content="了解價值估計、監督策略與自我對弈在 MasterAI 撲克研究模組中的分工。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-reinforcement-learning.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reinforcement-learning.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-reinforcement-learning.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-reinforcement-learning.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reinforcement-learning.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="撲克 AI 強化學習：反事實價值與策略訓練"><meta property="og:description" content="了解價值估計、監督策略與自我對弈在 MasterAI 撲克研究模組中的分工。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-reinforcement-learning.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="撲克 AI 強化學習：反事實價值與策略訓練"><meta name="twitter:description" content="了解價值估計、監督策略與自我對弈在 MasterAI 撲克研究模組中的分工。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / 撲克 AI 強化學習：反事實價值與策略訓練</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-ai-reinforcement-learning.html">English</a><a href="../zh-cn/poker-ai-reinforcement-learning.html">简体中文</a><a href="../zh-tw/poker-ai-reinforcement-learning.html" aria-current="page">繁體中文</a></nav><h1 id="撲克-ai-強化學習反事實價值與策略訓練">撲克 AI
+強化學習：反事實價值與策略訓練</h1>
+<p>撲克專案中的神經網路可能用於估計續局價值、近似策略，或學習求解器產生的標籤。這些目標不能互換。若不知道訓練目標、正規化、資料切分和後續評估，單看
+loss 下降無法判斷策略品質。</p>
+<h2 id="對照學習模組">對照學習模組</h2>
+<p>倉庫把反事實價值計算放在 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>，智能體與學習元件放在
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a>，監督策略則放在
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/supervised_strategy">supervised_strategy/</a>。請查看相關
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>
+和入口程式，確認實際目標與張量定義。</p>
+<p>價值模型要核對玩家視角、收益尺度、手牌索引和公共狀態輸入。策略模型則要檢查動作順序、合法動作遮罩和機率正規化。陣列形狀一樣，不代表資料語義相同。</p>
+<h2 id="讓驗證結果可解讀">讓驗證結果可解讀</h2>
+<p>記錄自我對弈資料如何產生，並確認近似重複狀態是否可能同時出現在訓練與驗證集。網路擬合指標與遊戲層評估應分開報告。比較檢查點時，使用相同對手集合和基準協定。</p>
+<p>MasterAI 的 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">REPRODUCIBILITY.md</a>
+要求記錄模型雜湊、設定、訓練參數和機器可讀日誌，才能把策略結果對回產生它的模型檔案。</p>
+<p>延伸閱讀：<a href="poker-ai-self-play.html">自我對弈資料</a> · <a
+href="recursive-poker-solving.html">遞迴求解</a> · <a
+href="poker-ai-benchmarking.html">基準指標</a></p>
+<nav class="prev" aria-label="Related documents"><a href="hunl-poker-ai.html">← 單挑無限注德州 AI：先建模遊戲，再談策略</a><a href="poker-ai-self-play.html">撲克 AI 自我對弈：資料生成、回放與模型追蹤 →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

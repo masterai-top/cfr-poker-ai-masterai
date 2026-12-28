@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MasterAI CFR Poker AI 技术架构与 C++ / Python 模块划分 | MasterAI | MasterAI</title><meta name="description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-ai-architecture.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-architecture.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-ai-architecture.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/cfr-poker-ai-architecture.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-architecture.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="MasterAI CFR Poker AI 技术架构与 C++ / Python 模块划分 | MasterAI"><meta property="og:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-ai-architecture.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="MasterAI CFR Poker AI 技术架构与 C++ / Python 模块划分 | MasterAI"><meta name="twitter:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文档</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文档</a> / MasterAI CFR Poker AI 技术架构与 C++ / Python 模块划分 | MasterAI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/cfr-poker-ai-architecture.html">English</a><a href="../zh-cn/cfr-poker-ai-architecture.html" aria-current="page">简体中文</a><a href="../zh-tw/cfr-poker-ai-architecture.html">繁體中文</a></nav><h1 id="masterai-cfr-poker-ai-技术架构与-c--python-模块划分">MasterAI
+CFR Poker AI 技术架构与 C++ / Python 模块划分</h1>
+<p>源码审阅中，经常需要判断一个错误到底出在游戏规则、求解器、神经网络，还是原生扩展。将模块和数据接口分开看，比从根目录逐个打开脚本更有效。</p>
+<p>MasterAI CFR Poker AI
+的项目公开目录可以按责任边界理解。下表是阅读地图，详细的实际调用链须以代码为准：</p>
+<table>
+<thead>
+<tr class="header">
+<th>目录</th>
+<th>主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a></td>
+<td>游戏模型、树和子博弈计算</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a></td>
+<td>价值学习及训练流程</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a></td>
+<td>回放缓冲和数据循环</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/supervised_strategy">supervised_strategy/</a></td>
+<td>策略标签与监督学习</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/robot">robot/rebel/</a></td>
+<td>ReBeL 风格研究接口</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a></td>
+<td>原生模拟计算和绑定组件</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a></td>
+<td>游戏及实验参数</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a></td>
+<td>回归测试入口</td>
+</tr>
+</tbody>
+</table>
+<h2 id="接口最需要关注的地方">接口最需要关注的地方</h2>
+<p>规则层传递给算法层的，不仅是一个状态对象，还包括对对象含义的共同约定：牌序、玩家编号、合法动作顺序、筹码或收益的尺度。如果网络输入或模拟器绑定用了另一套约定，即使程序没有类型错误，得到的数值也可能完全不可解释。</p>
+<p>相反，原生扩展与 Python
+的边界主要涉及数据类型、接口签名、内存布局和二进制兼容性。更新编译器或
+Python
+版本后，旧的扩展文件未必仍适用。先确认实际加载的模块路径，再分析计算结果。</p>
+<h2 id="维护建议">维护建议</h2>
+<p>修改参数以前保留原值；改动共享编码时增添对称性或边界测试；新增实验时把配置、源码版本与结果分开保存。训练输出不宜混入核心源码目录，可按实验单独管理。</p>
+<p>项目还包含历史脚本和辅助组件，目录存在并不能证明某条完整运行链已经验证。审阅时沿调用关系区分仍在使用的入口、实验脚本和历史代码，不要只凭目录名称作出交付判断。</p>
+<p>相关：<a href="hunl-poker-engine.html">游戏引擎</a> · <a
+href="cfr-poker-algorithm.html">CFR 求解</a> · <a
+href="poker-ai-reproducibility.html">本地复现说明</a></p>
+<h2 id="工程侧模块也要纳入架构图">工程侧模块也要纳入架构图</h2>
+<p>除 game、csrc、cfv、rela 和 robot 外，仓库还列有 ipc、proto、redis 与
+roomlogic。这些目录提示进程通信、协议、存储及房间逻辑边界。应从真实调用关系确认它们与研究求解器的连接方式，不要把同仓库等同于单体可运行产品。</p>
+<nav class="prev" aria-label="Related documents"><a href="poker-monte-carlo-evaluation.html">← poker-monte-carlo-evaluation</a><a href="poker-ai-reproducibility.html">poker-ai-reproducibility →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

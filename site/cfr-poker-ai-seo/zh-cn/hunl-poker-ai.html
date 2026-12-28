@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HUNL 单挑德州扑克 AI：两人无限注游戏模型 | MasterAI | MasterAI</title><meta name="description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/hunl-poker-ai.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-ai.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/hunl-poker-ai.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/hunl-poker-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/hunl-poker-ai.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="HUNL 单挑德州扑克 AI：两人无限注游戏模型 | MasterAI"><meta property="og:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/hunl-poker-ai.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="HUNL 单挑德州扑克 AI：两人无限注游戏模型 | MasterAI"><meta name="twitter:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文档</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文档</a> / HUNL 单挑德州扑克 AI：两人无限注游戏模型 | MasterAI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/hunl-poker-ai.html">English</a><a href="../zh-cn/hunl-poker-ai.html" aria-current="page">简体中文</a><a href="../zh-tw/hunl-poker-ai.html">繁體中文</a></nav><h1 id="hunl-单挑德州扑克-ai两人无限注游戏模型">HUNL 单挑德州扑克
+AI：两人无限注游戏模型</h1>
+<p>HUNL 是 Heads-Up No-Limit
+的缩写，研究的是两位参与者使用标准扑克牌进行无限注德州扑克时的博弈问题。与多人桌相比，它少了多个对手之间的行动依赖及边池等复杂问题，但隐藏信息和下注树的规模仍然非常可观。</p>
+<h2 id="一个状态应记录什么">一个状态应记录什么</h2>
+<p>游戏引擎并不需要认识桌面的视觉元素，内部状态足以描述离线实验中的牌局。需要特别区分以下几组数据：</p>
+<table>
+<thead>
+<tr class="header">
+<th>状态信息</th>
+<th>关注点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>公共牌</td>
+<td>数量与当前轮次匹配、牌不重复</td>
+</tr>
+<tr class="even">
+<td>行动历史</td>
+<td>动作顺序能够反映规则状态</td>
+</tr>
+<tr class="odd">
+<td>筹码与下注</td>
+<td>金额非负，底池与余额保持一致</td>
+</tr>
+<tr class="even">
+<td>当前行动方</td>
+<td>不因进入下一轮而产生错误</td>
+</tr>
+<tr class="odd">
+<td>可行动作</td>
+<td>跟注、过牌、弃牌、加注等是否合法</td>
+</tr>
+<tr class="even">
+<td>终局</td>
+<td>弃牌结束与摊牌结算正确区分</td>
+</tr>
+</tbody>
+</table>
+<p>HUNL
+的位置规则需要单独检查。双人桌里按钮位与小盲的关系、翻牌前和翻牌后的行动顺序，不能直接用多人游戏中同一段逻辑来替代。</p>
+<h2 id="动作抽象的影响">动作抽象的影响</h2>
+<p>无限注中允许的实际下注金额取决于筹码、当前投注与规则。研究实现中的动作抽象通常将其映射为有限个选项。这能控制树的宽度，但也改变了参与比较的模型。当有效筹码变化时，多个抽象动作可能映射到同一个合法金额，测试中还应关注这个边界。</p>
+<p>公开 README 指向 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game/texas_holdem">game/texas_holdem/</a>
+作为 HUNL 游戏规则的主要位置。读模型之前可先查看 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>
+中相关游戏配置。</p>
+<h2 id="几个适合做回归检查的情形">几个适合做回归检查的情形</h2>
+<ul>
+<li>初始盲注与两个参与者余额能够正确核对。</li>
+<li>所有公开牌和私有牌满足牌组唯一性。</li>
+<li>弃牌后不会继续生成新的下注动作。</li>
+<li>同牌力平局时总收益守恒。</li>
+<li>某一动作达到全押边界后，后继状态满足引擎规则。</li>
+</ul>
+<p>这些是建议的检查情形，不是本仓库测试通过的声明。具体用例可从 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a>
+查阅。</p>
+<p>本项目的研究范围是双人离线环境。向多人规则扩展时，不能只增加玩家数量，还需要重新处理行动顺序、结算、状态空间和效用模型。</p>
+<p>相关阅读：<a href="hunl-poker-engine.html">德州扑克源码结构</a> · <a
+href="recursive-poker-solving.html">状态与递归求解</a></p>
+<h2 id="hunl-项目的核对入口">HUNL 项目的核对入口</h2>
+<p>MasterAI README 把目标限定为双人无限注德州扑克研究，并列出 game
+规则与状态、csrc 求解计算、conf 配置和 tests
+测试。实际支持的下注抽象、终局处理与测试覆盖应以当前提交源码为准。不要仅凭
+HUNL 标签推断其支持多人桌或所有下注尺度。</p>
+<nav class="prev" aria-label="Related documents"><a href="poker-ai-benchmarking.html">← poker-ai-benchmarking</a><a href="poker-ai-reinforcement-learning.html">poker-ai-reinforcement-learning →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

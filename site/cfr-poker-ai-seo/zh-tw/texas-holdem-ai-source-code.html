@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>德州撲克 AI 原始碼：研究者閱讀指南 | MasterAI</title><meta name="description" content="從 MasterAI HUNL 撲克 AI 專案的遊戲模型、CFR 求解、反事實價值模組與離線評估流程開始閱讀。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/texas-holdem-ai-source-code.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/texas-holdem-ai-source-code.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/texas-holdem-ai-source-code.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/texas-holdem-ai-source-code.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/texas-holdem-ai-source-code.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="德州撲克 AI 原始碼：研究者閱讀指南"><meta property="og:description" content="從 MasterAI HUNL 撲克 AI 專案的遊戲模型、CFR 求解、反事實價值模組與離線評估流程開始閱讀。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/texas-holdem-ai-source-code.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="德州撲克 AI 原始碼：研究者閱讀指南"><meta name="twitter:description" content="從 MasterAI HUNL 撲克 AI 專案的遊戲模型、CFR 求解、反事實價值模組與離線評估流程開始閱讀。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / 德州撲克 AI 原始碼：研究者閱讀指南</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/texas-holdem-ai-source-code.html">English</a><a href="../zh-cn/texas-holdem-ai-source-code.html">简体中文</a><a href="../zh-tw/texas-holdem-ai-source-code.html" aria-current="page">繁體中文</a></nav><h1 id="德州撲克-ai-原始碼研究者閱讀指南">德州撲克 AI
+原始碼：研究者閱讀指南</h1>
+<p>閱讀撲克 AI 原始碼時，最好先分清楚遊戲模型與研究結果。MasterAI
+將專案定位為單挑無限注德州撲克（HUNL）研究系統，涉及
+CFR、自我對弈、反事實價值與離線評估。求解器實驗、訓練流程和面向玩家的服務，驗收條件並不相同。</p>
+<h2 id="先看遊戲再追求解器">先看遊戲，再追求解器</h2>
+<p>README 將遊戲狀態邏輯放在 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>，將
+C++ 搜尋與運算相關內容放在 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a>。建議先確認牌面編碼、合法動作、終局收益和玩家視角，再閱讀網路訓練。若不同模組對同一狀態的定義不一致，訓練指標便難以解讀。</p>
+<p>學習相關目錄包括 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a>
+和 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/supervised_strategy">supervised_strategy/</a>。評估線索可從
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/benchmark">benchmark/</a>
+與 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a>
+查起。</p>
+<h2 id="引用結果前先補齊條件">引用結果前先補齊條件</h2>
+<p>至少要確認遊戲變體、籌碼深度、動作抽象、對手版本、樣本量與指標。單看勝率，容易忽略底池大小差異造成的波動。專案的
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">基準報告規範</a>
+建議記錄 commit、環境、隨機種子、硬體、不確定性估計與原始檔案。</p>
+<p>此倉庫定位於離線研究與合法軟體開發。README
+本身不能證明所有模組已組成可直接部署的服務，也不能代表歷史實驗已獨立重現。開始建置或評估前，請記下
+commit，並參考 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">REPRODUCIBILITY.md</a>。</p>
+<p>延伸閱讀：<a href="cfr-poker-algorithm.html">CFR 演算法</a> · <a
+href="hunl-poker-engine.html">HUNL 遊戲模型</a> · <a
+href="poker-ai-benchmarking.html">基準報告</a></p>
+<nav class="prev" aria-label="Related documents"><a href="index.html">← 全部文章</a><a href="cfr-poker-ai-source-code.html">CFR 撲克 AI 原始碼：專案導覽與審閱清單 →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

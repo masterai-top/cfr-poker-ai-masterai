@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>德州 AI 源码本地构建与离线实验检查 | MasterAI | MasterAI</title><meta name="description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-reproducibility.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reproducibility.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-reproducibility.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-reproducibility.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reproducibility.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="德州 AI 源码本地构建与离线实验检查 | MasterAI"><meta property="og:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-reproducibility.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="德州 AI 源码本地构建与离线实验检查 | MasterAI"><meta name="twitter:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文档</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文档</a> / 德州 AI 源码本地构建与离线实验检查 | MasterAI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-ai-reproducibility.html">English</a><a href="../zh-cn/poker-ai-reproducibility.html" aria-current="page">简体中文</a><a href="../zh-tw/poker-ai-reproducibility.html">繁體中文</a></nav><h1 id="德州-ai-源码本地构建与离线实验检查">德州 AI
+源码本地构建与离线实验检查</h1>
+<p>本页是 MasterAI CFR Poker AI 的环境审查和复现准备指南。仓库包含
+Python 实验模块、C++
+组件、历史训练脚本及可配置的模型路径。没有一份已经验证的锁定依赖清单时，不建议直接指定某个
+CUDA 或 PyTorch 版本，更不要假设执行一个脚本就能完成全部安装。</p>
+<h2 id="1-下载源码并记录版本">1. 下载源码并记录版本</h2>
+<pre class="bash"><code>git clone https://github.com/masterai-top/cfr-poker-ai-masterai.git
+cd deep-holdem-ai
+git rev-parse HEAD
+git status --short</code></pre>
+<p>这些命令用于获取公开源码、确认提交版本和工作目录状态。Git
+或仓库访问失败时，应先排查网络与仓库可访问性，而非直接改动代码。</p>
+<h2 id="2-先清点本机环境">2. 先清点本机环境</h2>
+<pre class="bash"><code>python --version
+cmake --version
+git --version</code></pre>
+<p>Windows、Linux、WSL
+的原生编译器配置可能不同。应检查源码和构建脚本采用的 C++ 标准、Python
+绑定方式以及编译输出位置。在安装任何模型训练依赖之前，建议使用独立
+Python 环境，并记录实际安装版本。</p>
+<p>根据项目说明，需要审查 Python、PyTorch、CMake、编译器及部分实验的可选
+Redis 配置；是否全部需要安装，取决于准备运行的模块。</p>
+<h2 id="3-查找配置和测试入口">3. 查找配置和测试入口</h2>
+<p>先浏览 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cmake">cmake/</a>
+和 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a>。仓库根目录还有
+<code>main.py</code>、<code>run.py</code>、<code>train.sh</code>、<code>train_debug.sh</code>
+等文件；执行前先阅读参数、输入路径和外部服务依赖。</p>
+<p>如果本机已按当前源码的要求准备好依赖，可以用 pytest
+的收集功能了解测试项目（收集过程会加载测试模块）：</p>
+<pre class="bash"><code>python -m pytest --collect-only tests</code></pre>
+<p>此命令是检查建议，不代表已经成功运行。若报错，先处理导入、依赖和原生模块问题，再按实际测试文件执行。不要为消除测试报错而删除测试或修改断言。</p>
+<h2 id="4-常见环境问题">4. 常见环境问题</h2>
+<table>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>首先核查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ModuleNotFoundError</td>
+<td>环境是否激活，依赖或绑定是否存在</td>
+</tr>
+<tr class="even">
+<td>原生模块加载失败</td>
+<td>Python ABI、编译架构、动态库路径</td>
+</tr>
+<tr class="odd">
+<td>模型路径不存在</td>
+<td>权重文件交付范围、配置路径</td>
+</tr>
+<tr class="even">
+<td>训练过程退出</td>
+<td>日志、设备配置、内存及样本格式</td>
+</tr>
+<tr class="odd">
+<td>配置涉及 Redis</td>
+<td>是否为当前实验必要组件及本地连接设置</td>
+</tr>
+</tbody>
+</table>
+<p>避免直接执行未审阅的发布或部署脚本，也不要把历史配置中的凭证复制到公开文档。</p>
+<h2 id="5-最小验收顺序">5. 最小验收顺序</h2>
+<p>建议先检查牌型与游戏规则，再检查小规模算法测试、数据格式和模型加载，最后验证离线实验输出。保留终端日志、提交号及所有关键配置，便于随后复查。</p>
+<p>更多背景：<a
+href="cfr-poker-ai-source-code.html">源码能力与交付范围</a> · <a
+href="cfr-poker-ai-architecture.html">模块架构</a> · <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">项目部署检查表</a>。</p>
+<h2 id="优先沿复现清单核查">优先沿复现清单核查</h2>
+<p>仓库已经提供 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">REPRODUCIBILITY.md</a>，其中包含环境版本、硬件、参数、数据、训练和评估记录要求；<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>
+定义结果报告字段。README 还提示 LICENSE 与 License.md
+的许可歧义，应在使用和分发前核对。这里只给出审阅顺序，不代表已在特定机器上构建成功。</p>
+<nav class="prev" aria-label="Related documents"><a href="cfr-poker-ai-architecture.html">← cfr-poker-ai-architecture</a><a href="index.html">全部文章 →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

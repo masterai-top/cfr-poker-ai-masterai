@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Texas Hold’em AI Source Code: A Researcher’s Guide | MasterAI</title><meta name="description" content="Explore the MasterAI HUNL poker AI repository by following its game model, CFR engine, counterfactual-value modules and offline evaluation workflow."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/texas-holdem-ai-source-code.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/texas-holdem-ai-source-code.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/texas-holdem-ai-source-code.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/texas-holdem-ai-source-code.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/texas-holdem-ai-source-code.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="Texas Hold’em AI Source Code: A Researcher’s Guide"><meta property="og:description" content="Explore the MasterAI HUNL poker AI repository by following its game model, CFR engine, counterfactual-value modules and offline evaluation workflow."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/texas-holdem-ai-source-code.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Texas Hold’em AI Source Code: A Researcher’s Guide"><meta name="twitter:description" content="Explore the MasterAI HUNL poker AI repository by following its game model, CFR engine, counterfactual-value modules and offline evaluation workflow."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Texas Hold’em AI Source Code: A Researcher’s Guide</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/texas-holdem-ai-source-code.html" aria-current="page">English</a><a href="../zh-cn/texas-holdem-ai-source-code.html">简体中文</a><a href="../zh-tw/texas-holdem-ai-source-code.html">繁體中文</a></nav><h1 id="texas-holdem-ai-source-code-a-researchers-guide">Texas Hold’em
+AI Source Code: A Researcher’s Guide</h1>
+<p>Poker AI code is easier to assess when the game model and the
+research claims are kept separate. MasterAI describes a heads-up
+no-limit Texas Hold’em (HUNL) research system built around CFR,
+self-play, counterfactual values and offline evaluation. That scope is
+useful to state up front: a solver experiment, a training pipeline and a
+player-facing poker service have different requirements.</p>
+<h2 id="start-with-the-game-and-the-solver">Start with the game and the
+solver</h2>
+<p>The README maps game-state logic to <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>
+and C++ search and computation to <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a>.
+Read those boundaries before looking at model training. A policy result
+is only meaningful if card encoding, legal actions, terminal rewards and
+player perspective agree across the modules.</p>
+<p>The learning side is described through <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a>
+and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/supervised_strategy">supervised_strategy/</a>.
+The repository also includes <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/benchmark">benchmark/</a>
+and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a>,
+which are the right places to check how a claim is evaluated.</p>
+<h2 id="what-to-verify-before-relying-on-a-result">What to verify before
+relying on a result</h2>
+<p>Check the game variant, stack depth, action abstraction, opponent
+version, sample count and metric. Win rate alone can hide large pot-size
+variance. The project’s <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">benchmark
+protocol</a> calls for the commit, environment, seeds, hardware,
+uncertainty estimate and raw artifacts.</p>
+<p>This repository is positioned for offline research and lawful
+software development. Its README does not establish that every module
+forms a production-ready service or that reported experiments have been
+independently reproduced. For a build or evaluation, record the exact
+commit and follow <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">REPRODUCIBILITY.md</a>.</p>
+<p>Related: <a href="cfr-poker-algorithm.html">CFR algorithm</a> · <a
+href="hunl-poker-engine.html">HUNL game model</a> · <a
+href="poker-ai-benchmarking.html">Benchmark reporting</a></p>
+<nav class="prev" aria-label="Related documents"><a href="index.html">← All articles</a><a href="cfr-poker-ai-source-code.html">CFR Poker AI Source Code: Repository Map and Review Checklist →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

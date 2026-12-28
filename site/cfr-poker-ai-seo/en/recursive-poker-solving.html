@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recursive Poker Solving: Public State, Beliefs and Local Search | MasterAI</title><meta name="description" content="Understand MasterAI’s stated public-state and continual-resolving research direction, and distinguish a project description from a paper-level reproduction claim."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/recursive-poker-solving.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/recursive-poker-solving.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/recursive-poker-solving.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/recursive-poker-solving.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/recursive-poker-solving.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="Recursive Poker Solving: Public State, Beliefs and Local Search"><meta property="og:description" content="Understand MasterAI’s stated public-state and continual-resolving research direction, and distinguish a project description from a paper-level reproduction claim."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/recursive-poker-solving.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Recursive Poker Solving: Public State, Beliefs and Local Search"><meta name="twitter:description" content="Understand MasterAI’s stated public-state and continual-resolving research direction, and distinguish a project description from a paper-level reproduction claim."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Recursive Poker Solving: Public State, Beliefs and Local Search</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/recursive-poker-solving.html" aria-current="page">English</a><a href="../zh-cn/recursive-poker-solving.html">简体中文</a><a href="../zh-tw/recursive-poker-solving.html">繁體中文</a></nav><h1
+id="recursive-poker-solving-public-state-beliefs-and-local-search">Recursive
+Poker Solving: Public State, Beliefs and Local Search</h1>
+<p>A public poker state does not reveal the players’ private cards. It
+also does not erase the action history that shaped the likely hand
+ranges. Recursive solving approaches address this by solving a local
+subgame while carrying beliefs about private information forward.</p>
+<p>MasterAI’s README describes public-state modeling, local search and
+continual re-solving as research directions. It also lists
+counterfactual-value and strategy-learning modules. Treat that as a
+description of the project’s scope; it is not, on its own, evidence that
+every detail of a particular paper implementation has been
+reproduced.</p>
+<h2 id="follow-the-data-path">Follow the data path</h2>
+<p>Start with <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>
+for state and action representation, then inspect <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/robot">robot/</a>
+and <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>.
+Check how private-hand beliefs are represented, how a subgame root is
+formed and what information a value model receives at a leaf.</p>
+<p>When search is truncated, a network estimate replaces exact
+continuation values at the frontier. That estimate has its own error and
+assumptions. Document the search depth, model checkpoint and game
+abstraction alongside any evaluation.</p>
+<h2 id="research-boundary">Research boundary</h2>
+<p>This material concerns offline strategy research. It does not
+establish integration with a third-party poker platform. For the
+algorithm background, Brown et al., “Combining Deep Reinforcement
+Learning and Search for Imperfect-Information Games” (NeurIPS 2020), is
+a useful reference. For local experiment metadata, consult <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">REPRODUCIBILITY.md</a>.</p>
+<p>Related: <a href="cfr-poker-algorithm.html">CFR</a> · <a
+href="poker-ai-reinforcement-learning.html">Counterfactual value
+learning</a></p>
+<nav class="prev" aria-label="Related documents"><a href="cfr-poker-algorithm.html">← CFR Poker Algorithm: Regret Updates and Strategy Averaging</a><a href="poker-ai-benchmarking.html">Poker AI Benchmarking: Metrics, Opponents and Reproducible Claims →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

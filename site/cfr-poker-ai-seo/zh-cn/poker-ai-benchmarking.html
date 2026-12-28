@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>德州 GTO 研究：如何理解 EV、最佳响应和可利用度 | MasterAI | MasterAI</title><meta name="description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-benchmarking.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-benchmarking.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-benchmarking.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-benchmarking.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-benchmarking.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="德州 GTO 研究：如何理解 EV、最佳响应和可利用度 | MasterAI"><meta property="og:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-benchmarking.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="德州 GTO 研究：如何理解 EV、最佳响应和可利用度 | MasterAI"><meta name="twitter:description" content="MasterAI 德州 AI 技術文件，涵蓋 CFR、HUNL、反事實價值、自我對弈、基準評估、C++ 與 Python。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文档</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文档</a> / 德州 GTO 研究：如何理解 EV、最佳响应和可利用度 | MasterAI</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-ai-benchmarking.html">English</a><a href="../zh-cn/poker-ai-benchmarking.html" aria-current="page">简体中文</a><a href="../zh-tw/poker-ai-benchmarking.html">繁體中文</a></nav><h1 id="德州-gto-研究如何理解-ev最佳响应和可利用度">德州 GTO
+研究：如何理解 EV、最佳响应和可利用度</h1>
+<p>项目介绍里经常出现 GTO（Game Theory
+Optimal）。在技术讨论中，必须先明确它指哪个游戏模型、哪个策略以及如何评价。对抽象后的双人零和博弈研究均衡策略，并不等于证明同一策略在任意真实玩法、不同筹码条件或多人桌中都有最优表现。</p>
+<h2 id="期望收益不是均衡证明">期望收益不是均衡证明</h2>
+<p>EV（Expected
+Value）是按条件及概率加权后的期望收益。两套策略进行离线比较，可能得到各自的期望收益，但该结果依赖参与比较的策略及样本条件。某套策略在一组测试中取得更高
+EV，不足以证明其与纳什均衡之间的距离更小。</p>
+<p>最佳响应则是一个不同问题：给定对手策略，在规定的信息结构和可行动作中寻找能够获得较高收益的响应。</p>
+<h2 id="可利用度需要先统一口径">可利用度需要先统一口径</h2>
+<p>在两人零和博弈中，研究者常用最佳响应收益衡量策略的偏离程度。具体实现可能报告双方偏差之和、平均值或按大盲归一化的量。未确认定义前，不能将两个仓库显示的数字直接放在一起比较。</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr class="header">
+<th>输出或指标</th>
+<th>核对重点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EV</td>
+<td>玩家视角、筹码单位与样本条件</td>
+</tr>
+<tr class="even">
+<td>Best response value</td>
+<td>对手策略、动作抽象及信息限制</td>
+</tr>
+<tr class="odd">
+<td>Exploitability</td>
+<td>求和还是平均，单位与模型边界</td>
+</tr>
+<tr class="even">
+<td>训练损失</td>
+<td>对应的目标、数据集和归一化</td>
+</tr>
+</tbody>
+</table>
+<p>MasterAI CFR Poker AI 的公开项目说明列有
+EV、最佳响应与可利用度相关研究工具。阅读 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/subgame_solving.py</a>
+和 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a>
+时，建议先核对这些定义，再查看输出。</p>
+<h2 id="如何保存一份可审阅的结果">如何保存一份可审阅的结果</h2>
+<p>实验记录应包含 Git
+commit、规则及动作范围、随机种子或随机性说明、样本范围、指标定义及运行条件。模型文件和配置需要有对应关系。</p>
+<p>这里不提供未经复现的胜率、收益率或“达到绝对
+GTO”的结论。更有意义的是明确某个结果是否可以在相同离线条件下复查。</p>
+<p>延伸阅读：<a href="cfr-poker-algorithm.html">CFR 的平均策略</a> · <a
+href="poker-monte-carlo-evaluation.html">蒙特卡洛与采样误差</a> · <a
+href="poker-ai-reproducibility.html">构建和验证</a></p>
+<h2 id="结合本项目的基准报告">结合本项目的基准报告</h2>
+<p>仓库现有 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>
+要求记录
+commit、对手版本、规则、盲注、筹码深度、手数、座位轮换、指标和不确定性。README
+曾报告的胜率应明确标注为项目历史报告值；没有完整原始日志与方法时，不宜改写成已独立验证的性能承诺。</p>
+<nav class="prev" aria-label="Related documents"><a href="recursive-poker-solving.html">← recursive-poker-solving</a><a href="hunl-poker-ai.html">hunl-poker-ai →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

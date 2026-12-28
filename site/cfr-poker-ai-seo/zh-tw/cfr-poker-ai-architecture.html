@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MasterAI CFR 撲克 AI 架構：求解器、學習與服務模組 | MasterAI</title><meta name="description" content="依程式目錄整理遊戲、CFR、學習、IPC、Protobuf、Redis 與房間邏輯元件。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/cfr-poker-ai-architecture.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-architecture.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-ai-architecture.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/cfr-poker-ai-architecture.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-ai-architecture.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="MasterAI CFR 撲克 AI 架構：求解器、學習與服務模組"><meta property="og:description" content="依程式目錄整理遊戲、CFR、學習、IPC、Protobuf、Redis 與房間邏輯元件。"><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/cfr-poker-ai-architecture.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="MasterAI CFR 撲克 AI 架構：求解器、學習與服務模組"><meta name="twitter:description" content="依程式目錄整理遊戲、CFR、學習、IPC、Protobuf、Redis 與房間邏輯元件。"><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">研究文件</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">研究文件</a> / MasterAI CFR 撲克 AI 架構：求解器、學習與服務模組</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/cfr-poker-ai-architecture.html">English</a><a href="../zh-cn/cfr-poker-ai-architecture.html">简体中文</a><a href="../zh-tw/cfr-poker-ai-architecture.html" aria-current="page">繁體中文</a></nav><h1 id="masterai-cfr-撲克-ai-架構求解器學習與服務模組">MasterAI CFR 撲克
+AI 架構：求解器、學習與服務模組</h1>
+<p>此倉庫同時包含研究程式與工程整合。辨認兩者的邊界，有助於釐清單一演算法模組與完整應用流程的差異。</p>
+<h2 id="研究元件">研究元件</h2>
+<p>README 將 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>
+對應到撲克規則和狀態，<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a>
+對應 C++ CFR 與樹計算，<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cfv">cfv/</a>
+對應反事實價值，<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/rela">rela/</a>
+對應學習智能體元件，而 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/supervised_strategy">supervised_strategy/</a>
+放置監督策略。 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/robot">robot/</a>
+和 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/benchmark">benchmark/</a>
+提供策略與評估脈絡。</p>
+<h2 id="工程邊界">工程邊界</h2>
+<p>目錄還有 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/ipc">ipc/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/proto">proto/</a>、<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/redis">redis/</a>
+和 <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/roomlogic">roomlogic/</a>。名稱提示通訊、協定、儲存和房間邏輯用途；實際執行關係仍需沿入口與設定追蹤。目錄存在，不代表整套服務已作為單一部署流程測試完成。</p>
+<p>修改共用狀態編碼時，C++ 和 Python
+兩側都應檢查。服務改動則需獨立確認協定相容性、設定與錯誤處理，不要與求解器品質混為一談。研究環境也不要放入憑證或真實使用者資料。</p>
+<p>延伸閱讀：<a href="cfr-poker-ai-source-code.html">原始碼導覽</a> · <a
+href="poker-ai-reproducibility.html">建置與重現</a></p>
+<nav class="prev" aria-label="Related documents"><a href="poker-monte-carlo-evaluation.html">← 撲克蒙地卡羅評估：勝率份額、抽樣與執行時間</a><a href="poker-ai-reproducibility.html">撲克 AI 可重現性：建置、訓練與評估檢查清單 →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

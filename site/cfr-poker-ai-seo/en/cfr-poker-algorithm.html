@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CFR Poker Algorithm: Regret Updates and Strategy Averaging | MasterAI</title><meta name="description" content="A source-oriented introduction to Counterfactual Regret Minimization in MasterAI’s imperfect-information poker research code."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-algorithm.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-algorithm.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/cfr-poker-algorithm.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/cfr-poker-algorithm.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-algorithm.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="CFR Poker Algorithm: Regret Updates and Strategy Averaging"><meta property="og:description" content="A source-oriented introduction to Counterfactual Regret Minimization in MasterAI’s imperfect-information poker research code."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/cfr-poker-algorithm.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="CFR Poker Algorithm: Regret Updates and Strategy Averaging"><meta name="twitter:description" content="A source-oriented introduction to Counterfactual Regret Minimization in MasterAI’s imperfect-information poker research code."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / CFR Poker Algorithm: Regret Updates and Strategy Averaging</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/cfr-poker-algorithm.html" aria-current="page">English</a><a href="../zh-cn/cfr-poker-algorithm.html">简体中文</a><a href="../zh-tw/cfr-poker-algorithm.html">繁體中文</a></nav><h1 id="cfr-poker-algorithm-regret-updates-and-strategy-averaging">CFR
+Poker Algorithm: Regret Updates and Strategy Averaging</h1>
+<p>Counterfactual Regret Minimization (CFR) is widely used to study
+strategies in imperfect-information games. In poker, the algorithm
+cannot assume that both players know the hidden cards. It organizes
+decisions around information sets and compares the value of an action
+with the value of the current strategy under the relevant reach
+weights.</p>
+<h2 id="regret-and-the-average-policy">Regret and the average
+policy</h2>
+<p>At an information set, an action’s counterfactual value is compared
+with the policy’s current value. The difference contributes to regret.
+Regret-matching variants use accumulated regret to form later policies,
+while the average strategy records policy mass across iterations. These
+are related quantities, but they are not interchangeable outputs.</p>
+<p>The project maps low-level CFR, game-tree and computation work to <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/csrc">csrc/</a>,
+with game-state logic under <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/game">game/</a>.
+Trace the state encoding, traversal, legal-action mask and payoff
+convention before interpreting a strategy dump.</p>
+<h2 id="what-changes-the-result">What changes the result</h2>
+<p>A finite iteration budget, action abstraction, pruning, function
+approximation and search truncation all affect practical results. The
+classical regret guarantees apply under defined assumptions; they do not
+automatically certify a larger engineering pipeline. Record the exact
+configuration and compare policies under a fixed evaluation
+protocol.</p>
+<p>For background, see Zinkevich et al., “Regret Minimization in Games
+with Incomplete Information” (NeurIPS 2007). For project-specific
+evaluation fields, use <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>.
+A lower training loss by itself is not an exploitability result.</p>
+<p>Related: <a href="hunl-poker-engine.html">HUNL game model</a> · <a
+href="poker-ai-benchmarking.html">Benchmark protocol</a> · <a
+href="poker-ai-reinforcement-learning.html">Training components</a></p>
+<nav class="prev" aria-label="Related documents"><a href="hunl-poker-engine.html">← HUNL Poker Engine: Rules, State and Action Abstraction</a><a href="recursive-poker-solving.html">Recursive Poker Solving: Public State, Beliefs and Local Search →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>

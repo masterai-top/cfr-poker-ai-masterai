@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poker AI Reproducibility: Build, Train and Evaluation Checklist | MasterAI</title><meta name="description" content="Use the repository’s reproducibility checklist to document environment, artifacts, training configuration and poker benchmark results."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reproducibility.html"><link rel="alternate" hreflang="en" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reproducibility.html">
+<link rel="alternate" hreflang="zh-CN" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-cn/poker-ai-reproducibility.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/zh-tw/poker-ai-reproducibility.html">
+<link rel="alternate" hreflang="x-default" href="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reproducibility.html"><meta property="og:type" content="article"><meta property="og:site_name" content="MasterAI CFR Poker AI"><meta property="og:title" content="Poker AI Reproducibility: Build, Train and Evaluation Checklist"><meta property="og:description" content="Use the repository’s reproducibility checklist to document environment, artifacts, training configuration and poker benchmark results."><meta property="og:url" content="https://masterai-top.github.io/cfr-poker-ai-masterai/cfr-poker-ai-seo/en/poker-ai-reproducibility.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Poker AI Reproducibility: Build, Train and Evaluation Checklist"><meta name="twitter:description" content="Use the repository’s reproducibility checklist to document environment, artifacts, training configuration and poker benchmark results."><link rel="stylesheet" href="../style.css"></head><body><header class="top"><div class="topin"><a class="brand" href="../index.html">MasterAI CFR Poker AI</a><nav class="nav"><a href="index.html">Research notes</a><a href="https://github.com/masterai-top/cfr-poker-ai-masterai">GitHub</a></nav></div></header><main class="wrap"><div class="crumb"><a href="index.html">Research notes</a> / Poker AI Reproducibility: Build, Train and Evaluation Checklist</div><article class="paper"><nav class="switch" aria-label="Language"><a href="../en/poker-ai-reproducibility.html" aria-current="page">English</a><a href="../zh-cn/poker-ai-reproducibility.html">简体中文</a><a href="../zh-tw/poker-ai-reproducibility.html">繁體中文</a></nav><h1
+id="poker-ai-reproducibility-build-train-and-evaluation-checklist">Poker
+AI Reproducibility: Build, Train and Evaluation Checklist</h1>
+<p>A reproducible poker-AI result starts by identifying the exact code
+and environment. MasterAI contains C++, Python, shell scripts, Protobuf,
+Redis integration and historical components, so a command copied from a
+README should be inspected before it is run.</p>
+<h2 id="record-the-environment-and-artifacts">Record the environment and
+artifacts</h2>
+<p>The repository’s <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/REPRODUCIBILITY.md">REPRODUCIBILITY.md</a>
+asks researchers to record the commit, operating system, compiler,
+Python, CMake, CUDA, PyTorch, Redis, Protobuf and dependency versions.
+It also calls for hardware details, configuration files, seeds, game
+rules, training data, checkpoint hashes and machine-readable logs.</p>
+<p>Inspect <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/conf">conf/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/cmake">cmake/</a>,
+<a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/tree/main/tests">tests/</a>,
+plus the actual arguments accepted by main.py, run.py and training
+scripts. Start with a small offline test in an isolated environment
+before committing substantial compute.</p>
+<h2 id="keep-build-claims-precise">Keep build claims precise</h2>
+<p>A script existing in the repository does not show that it works on
+every operating system or dependency version. Record failures and
+environment changes rather than silently editing assertions or deleting
+tests. Keep credentials and real user data out of the experiment.</p>
+<p>The repository also contains both LICENSE and License.md with
+conflicting license text. Confirm the applicable terms before reuse or
+distribution. For performance reporting, follow <a
+href="https://github.com/masterai-top/cfr-poker-ai-masterai/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>
+and state whether each result is project-reported, reproduced, estimated
+or incomplete.</p>
+<p>Related: <a href="poker-ai-benchmarking.html">Benchmark fields</a> · <a
+href="cfr-poker-ai-architecture.html">Architecture map</a></p>
+<nav class="prev" aria-label="Related documents"><a href="cfr-poker-ai-architecture.html">← MasterAI CFR Poker AI Architecture: Solver, Learning and Services</a><a href="index.html">All articles →</a></nav></article><footer>MasterAI · HUNL poker AI research · <a href="https://github.com/masterai-top/cfr-poker-ai-masterai">Source repository</a></footer></main></body></html>
