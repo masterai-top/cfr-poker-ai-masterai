@@ -1,4 +1,4 @@
-# MasterAI CFR 德州扑克 AI 源码 |德州AI源码和德州扑克AI模型|- HUNL 训练与博弈研究
+# MasterAI CFR| 德州扑克 AI 源码 | 德州AI算法 | Deep Hold'em AI
 
 **简体中文** | [English](README.en.md) | [繁體中文](README.zh-TW.md)
 
